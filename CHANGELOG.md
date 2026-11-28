@@ -16,6 +16,10 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- **Text built-ins** (#10): `বিভাজন` (`bibhajon`, split text), `যোৰা` (`jura`, join a list of
+  texts), and `আছে` (`ase`, check whether text contains another). `বিভাজন` and `আছে` operate on
+  grapheme-cluster boundaries so Assamese conjuncts and vowel signs never split mid-cluster.
+  Includes Python translation, VS Code support, website docs, and differential tests.
 - **Two-word `ঘূৰাই দিয়া` for return** (`ghurai diya`, `ghurai dia`): the lexer now joins `ঘূৰাই`
   followed by horizontal whitespace and `দিয়া` into the same `return` token as `ঘূৰাইদিয়া`, while
   keeping the one-word form working (#4).

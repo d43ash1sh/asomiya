@@ -73,6 +73,9 @@ const BUILTIN_RESULT: Readonly<Record<BuiltinKey, bigint>> = {
   toNumber: NUM | NULL,
   toText: STR,
   toInteger: NUM,
+  split: LIST,
+  join: STR,
+  contains: BOOL,
   append: NULL,
   input: STR | NULL,
 };
@@ -83,6 +86,9 @@ const BUILTIN_HELPER: Readonly<Record<BuiltinKey, string>> = {
   toNumber: 'number',
   toText: 'text',
   toInteger: 'integer',
+  split: 'split_text',
+  join: 'join_text',
+  contains: 'contains_text',
   append: 'append',
   input: 'ask',
 };

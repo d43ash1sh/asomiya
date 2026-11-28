@@ -32,6 +32,23 @@ describe('built-in functions', () => {
     expect(failCode('সংযোজন("ক", ১)')).toBe('R014');
   });
 
+  it('বিভাজন, যোৰা, আছে — text helpers respect grapheme clusters', () => {
+    expect(run('কোৱা(বিভাজন("আম, কল, লিচু", ", "))')).toBe('["আম", "কল", "লিচু"]\n');
+    expect(run('কোৱা(বিভাজন("ক্ষৰ", ""))')).toEqual('["ক্ষ", "ৰ"]\n');
+    expect(run('কোৱা(বিভাজন("কাম", "ক"), বিভাজন("অক্ষৰ", "ক্ষ"))')).toBe('["কাম"] ["অ", "ৰ"]\n');
+    expect(run('কোৱা(যোৰা(["অসম", "গুৱাহাটী"], " — "), যোৰা([], ","))')).toBe('অসম — গুৱাহাটী \n');
+    expect(run('কোৱা(যোৰা(["কে", "া"], ""))')).toBe('কো\n');
+    expect(
+      run(
+        'কোৱা(আছে("নমস্কাৰ অসম", "অসম"), আছে("অসমীয়া", "অসম"), আছে("কাম", "ক"), আছে("অক্ষৰ", "ক্ষ"), আছে("ক", ""))',
+      ),
+    ).toBe('সঁচা মিছা মিছা সঁচা সঁচা\n');
+    expect(failCode('বিভাজন(১, ",")')).toBe('R014');
+    expect(failCode('যোৰা("অসম", ",")')).toBe('R014');
+    expect(failCode('যোৰা(["ক", ১], ",")')).toBe('R014');
+    expect(failCode('আছে("ক", ১)')).toBe('R014');
+  });
+
   it('checks built-in arity', () => {
     const d = fail('দৈৰ্ঘ্য()').diagnostic;
     expect(d.code).toBe('R006');

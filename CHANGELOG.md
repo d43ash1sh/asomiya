@@ -16,6 +16,10 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- **Maths built-ins** (#8): `পৰমমান` (`poromman`, absolute value), `আসন্ন` (`axonno`, round to
+  nearest whole number), `সৰ্বোচ্চ` (`xorbosso`, largest of two or more numbers), and `সৰ্বনিম্ন`
+  (`xorbonimno`, smallest of two or more numbers), with Python translation, editor support, and
+  docs.
 - **Two-word `ঘূৰাই দিয়া` for return** (`ghurai diya`, `ghurai dia`): the lexer now joins `ঘূৰাই`
   followed by horizontal whitespace and `দিয়া` into the same `return` token as `ঘূৰাইদিয়া`, while
   keeping the one-word form working (#4).

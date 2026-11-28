@@ -30,6 +30,8 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- Docs: recorded Assamese-speaker language review notes on provisional keywords in
+  `docs/KEYWORDS.md` (#5).
 - Errors: polished Assamese diagnostic wording in `src/errors/messages.ts` (`L004`, `L006`, `P003`,
   `P006`, `R008`–`R011`, `R018`, `R021`) into clearer, more natural student-friendly Assamese and
   regenerated `docs/ERRORS.md` (#6).

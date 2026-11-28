@@ -277,6 +277,10 @@ export const MESSAGES: { readonly [C in DiagnosticCode]: MessageDef<C> } = {
     en: (p) =>
       `The program printed too much output — the maximum is ${p.limit} characters; check for a loop that never ends`,
   },
+  R023: {
+    as: () => `খালী তালিকাৰ পৰা উপাদান আঁতৰাব নোৱাৰি`,
+    en: () => `Cannot remove an element from an empty list`,
+  },
 };
 
 export const PHASE_LABELS: Readonly<Record<Phase, Readonly<Record<MessageLanguage, string>>>> = {

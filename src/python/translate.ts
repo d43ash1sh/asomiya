@@ -74,6 +74,7 @@ const BUILTIN_RESULT: Readonly<Record<BuiltinKey, bigint>> = {
   toText: STR,
   toInteger: NUM,
   append: NULL,
+  remove: KINDS,
   input: STR | NULL,
 };
 
@@ -84,6 +85,7 @@ const BUILTIN_HELPER: Readonly<Record<BuiltinKey, string>> = {
   toText: 'text',
   toInteger: 'integer',
   append: 'append',
+  remove: 'remove_at',
   input: 'ask',
 };
 

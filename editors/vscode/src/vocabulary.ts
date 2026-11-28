@@ -124,6 +124,12 @@ const BUILTIN_INFO: Readonly<
     as: 'তালিকাৰ শেষত x যোগ কৰে।',
     python: 'list.append()',
   },
+  remove: {
+    signature: '(list, index?)',
+    en: 'Removes and returns the last element (or the element at index) from a list.',
+    as: 'তালিকাৰ শেষৰ (বা সূচীৰ) উপাদানটো আঁতৰাই ঘূৰাই দিয়ে।',
+    python: 'list.pop()',
+  },
   input: {
     signature: '(question?)',
     en: 'Shows the question and reads one line of input.',

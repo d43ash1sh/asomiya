@@ -69,15 +69,16 @@ Because these are keywords, they can't be used as variable names (`dhora jodi = 
 
 Built-in names are case-sensitive, like other names.
 
-| Assamese | Roman spellings                             | Meaning     |
-| -------- | ------------------------------------------- | ----------- |
-| `দৈৰ্ঘ্য`  | `doirghyo`, `dairghya`, `doirgho`           | length      |
-| `প্ৰকাৰ`  | `prokar`, `prakar`                          | type        |
-| `সংখ্যা`  | `xonkhya`, `sonkhya`, `sankhya`, `xongkhya` | to number   |
-| `পাঠ`    | `path`, `paath`                             | to text     |
-| `পূৰ্ণাংক` | `purnanko`, `purnanka`, `purnank`           | truncate    |
-| `সংযোজন` | `xonjojon`, `sonjojon`, `sanjojan`          | append      |
-| `সোধা`   | `xudha`, `sudha`, `xodha`, `sodha`          | read a line |
+| Assamese | Roman spellings                                      | Meaning     |
+| -------- | ---------------------------------------------------- | ----------- |
+| `দৈৰ্ঘ্য`  | `doirghyo`, `dairghya`, `doirgho`                    | length      |
+| `প্ৰকাৰ`  | `prokar`, `prakar`                                   | type        |
+| `সংখ্যা`  | `xonkhya`, `sonkhya`, `sankhya`, `xongkhya`          | to number   |
+| `পাঠ`    | `path`, `paath`                                      | to text     |
+| `পূৰ্ণাংক` | `purnanko`, `purnanka`, `purnank`                    | truncate    |
+| `সংযোজন` | `xonjojon`, `sonjojon`, `sanjojan`                   | append      |
+| `আঁতৰোৱা` | `atorowa`, `aatorowa`, `atorua`, `atarowa`, `atarua` | remove      |
+| `সোধা`   | `xudha`, `sudha`, `xodha`, `sodha`                   | read a line |
 
 ## Output
 

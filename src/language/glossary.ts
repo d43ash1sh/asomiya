@@ -206,6 +206,7 @@ export const BUILTIN_NAMES = {
   toText: 'পাঠ',
   toInteger: 'পূৰ্ণাংক',
   append: 'সংযোজন',
+  remove: 'আঁতৰোৱা',
   input: 'সোধা',
 } as const;
 
@@ -219,5 +220,6 @@ export const BUILTIN_ROMAN: Readonly<Record<BuiltinKey, readonly string[]>> = {
   toText: ['path', 'paath'],
   toInteger: ['purnanko', 'purnanka', 'purnank'],
   append: ['xonjojon', 'sonjojon', 'sanjojan'],
+  remove: ['atorowa', 'aatorowa', 'atorua', 'atarowa', 'atarua'],
   input: ['xudha', 'sudha', 'xodha', 'sodha'],
 };

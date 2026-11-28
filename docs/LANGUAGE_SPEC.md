@@ -84,7 +84,9 @@ Any other combination is a type error (R003 / R013).
 `দৈৰ্ঘ্য("নাম")` is `২`, not `৩`: the text has three code points (ন, া, ম) but two user-perceived
 characters (না, ম). Conjuncts such as `ক্ষ` count as one cluster. This uses the Unicode
 extended-grapheme-cluster rules of the host runtime, so a combining mark is never split from its base
-letter.
+letter. The text built-ins `বিভাজন(পাঠ, বিভাজক)` (split) and `আছে(পাঠ, উপপাঠ)` (contains) also
+match on whole grapheme-cluster boundaries (for instance, `"কাম"` does not match `"ক"`).
+`যোৰা(তালিকা, সংযোজক)` joins a list of texts with a separator and normalises the result to NFC.
 
 ## 5. Control flow
 

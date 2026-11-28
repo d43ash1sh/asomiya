@@ -83,8 +83,10 @@ describe('romanised built-ins', () => {
       'dhora l = [1, 2]',
       'xonjojon(l, 3)',
       'kowa(doirghyo(l), prokar(l), xonkhya("৪২") + 1, path(7) + "!", purnanko(3.9))',
+      'dhora parts = bibhajon("aam, kol", ", ")',
+      'kowa(parts, jura(parts, "-"), ase("Oxom", "xo"))',
     ].join('\n');
-    expect(run(source)).toBe('3 talika 43 7! 3\n');
+    expect(run(source)).toBe('3 talika 43 7! 3\n["aam", "kol"] aam-kol xosa\n');
   });
 
   it('xudha reads input', () => {

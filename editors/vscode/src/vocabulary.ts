@@ -118,6 +118,24 @@ const BUILTIN_INFO: Readonly<
     as: 'দশমিকৰ পিছৰ অংশ বাদ দিয়ে।',
     python: 'int()',
   },
+  split: {
+    signature: '(text, sep)',
+    en: 'Splits text into a list using sep (on grapheme clusters).',
+    as: 'পাঠটোক পৃথককাৰীৰে ভাগ কৰি এখন তালিকা বনায়।',
+    python: 'str.split()',
+  },
+  join: {
+    signature: '(list, sep)',
+    en: 'Joins a list of text values with sep.',
+    as: 'পাঠৰ তালিকা এখনক সংযোজকেৰে যোৰা লগায়।',
+    python: 'str.join()',
+  },
+  contains: {
+    signature: '(text, sub)',
+    en: 'Checks whether text contains sub (on grapheme clusters).',
+    as: 'পাঠটোত উপ-পাঠটো আছে নে নাই পৰীক্ষা কৰে (সঁচা/মিছা)।',
+    python: 'in',
+  },
   append: {
     signature: '(list, x)',
     en: 'Adds x to the end of a list.',

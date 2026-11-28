@@ -76,6 +76,9 @@ Built-in names are case-sensitive, like other names.
 | `সংখ্যা`  | `xonkhya`, `sonkhya`, `sankhya`, `xongkhya` | to number   |
 | `পাঠ`    | `path`, `paath`                             | to text     |
 | `পূৰ্ণাংক` | `purnanko`, `purnanka`, `purnank`           | truncate    |
+| `বিভাজন` | `bibhajon`, `bibhajan`                      | split text  |
+| `যোৰা`   | `jura`, `jora`, `zura`, `zora`              | join texts  |
+| `আছে`    | `ase`, `aase`, `ache`                       | contains    |
 | `সংযোজন` | `xonjojon`, `sonjojon`, `sanjojan`          | append      |
 | `সোধা`   | `xudha`, `sudha`, `xodha`, `sodha`          | read a line |
 

@@ -91,7 +91,7 @@
         },
         {
           "name": "support.function.builtin.asomiya",
-          "match": "(?<![\\p{L}\\p{M}\\p{N}_\\x{200C}\\x{200D}])(?:dairghya|doirghyo|purnanka|purnanko|sanjojan|sonjojon|xongkhya|xonjojon|পূৰ্ণাংক|doirgho|purnank|sankhya|sonkhya|xonkhya|দৈৰ্ঘ্য|সংযোজন|prakar|prokar|প্ৰকাৰ|সংখ্যা|সংযোজন|paath|sodha|sudha|xodha|xudha|কোৱা|সোধা|kowa|kuwa|path|কোৱা|সোধা|koa|kua|পাঠ)(?![\\p{L}\\p{M}\\p{N}_\\x{200C}\\x{200D}])"
+          "match": "(?<![\\p{L}\\p{M}\\p{N}_\\x{200C}\\x{200D}])(?:bibhajan|bibhajon|dairghya|doirghyo|purnanka|purnanko|sanjojan|sonjojon|xongkhya|xonjojon|পূৰ্ণাংক|doirgho|purnank|sankhya|sonkhya|xonkhya|দৈৰ্ঘ্য|সংযোজন|prakar|prokar|প্ৰকাৰ|বিভাজন|সংখ্যা|সংযোজন|paath|sodha|sudha|xodha|xudha|কোৱা|যোৰা|সোধা|aase|ache|jora|jura|kowa|kuwa|path|zora|zura|কোৱা|যোৰা|সোধা|ase|koa|kua|আছে|পাঠ)(?![\\p{L}\\p{M}\\p{N}_\\x{200C}\\x{200D}])"
         }
       ]
     },

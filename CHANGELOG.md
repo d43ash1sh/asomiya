@@ -16,6 +16,9 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- Examples: added `examples/guess.asom` (number-guessing game with `সোধা`), `examples/text.asom`
+  (text indexing and grapheme clusters), `examples/marks.asom`, and `examples/marks_roman.asom`
+  (student marks calculator in both scripts) (#7).
 - **Two-word `ঘূৰাই দিয়া` for return** (`ghurai diya`, `ghurai dia`): the lexer now joins `ঘূৰাই`
   followed by horizontal whitespace and `দিয়া` into the same `return` token as `ঘূৰাইদিয়া`, while
   keeping the one-word form working (#4).

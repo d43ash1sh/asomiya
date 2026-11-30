@@ -8,6 +8,7 @@ export const UI = {
     skip: 'Skip to content',
     nav: {
       learn: 'Learn',
+      lessons: 'Lessons',
       reference: 'Reference',
       playground: 'Playground',
       extension: 'VS Code',
@@ -16,6 +17,7 @@ export const UI = {
       join: 'Join',
     },
     quickstart: 'Quickstart',
+    newTag: 'New',
     install: 'Install',
     switchLang: 'অসমীয়া',
     switchLangTitle: 'অসমীয়াত পঢ়ক',
@@ -56,6 +58,7 @@ export const UI = {
     skip: 'বিষয়বস্তুলৈ যাওক',
     nav: {
       learn: 'শিকক',
+      lessons: 'পাঠ',
       reference: 'সন্দৰ্ভ',
       playground: 'প্লেগ্ৰাউণ্ড',
       extension: 'VS Code',
@@ -64,6 +67,7 @@ export const UI = {
       join: 'যোগ দিয়ক',
     },
     quickstart: 'আৰম্ভণি',
+    newTag: 'নতুন',
     install: 'ইনষ্টল',
     switchLang: 'English',
     switchLangTitle: 'Read in English',

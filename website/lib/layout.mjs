@@ -67,6 +67,7 @@ function navLinks(page, lang) {
   const prefix = lang === 'as' ? 'as/' : '';
   const items = [
     ['learn', `${prefix}learn/`, t.nav.learn],
+    ['lessons', `${prefix}lessons/`, t.nav.lessons, t.newTag],
     ['reference', `${prefix}reference/`, t.nav.reference],
     ['playground', `${prefix}playground/`, t.nav.playground],
     ['extension', `${prefix}extension/`, t.nav.extension],
@@ -76,8 +77,8 @@ function navLinks(page, lang) {
   ];
   return items
     .map(
-      ([section, href, label]) =>
-        `<a href="${rel(page.url, href)}"${page.section === section ? ' aria-current="page"' : ''}>${esc(label)}</a>`,
+      ([section, href, label, tag]) =>
+        `<a href="${rel(page.url, href)}"${page.section === section ? ' aria-current="page"' : ''}>${esc(label)}${tag ? `<span class="nav-new">${esc(tag)}</span>` : ''}</a>`,
     )
     .join('');
 }
@@ -164,6 +165,7 @@ function footer(page, lang, sections) {
       )
       .join('')}
     ${col(t.footMore, [
+      [t.nav.lessons, lang === 'as' ? 'as/lessons/' : 'lessons/', false],
       [t.joinUs, lang === 'as' ? 'as/join/' : 'join/', false],
       [t.extension, lang === 'as' ? 'as/extension/' : 'extension/', false],
       [t.aiFoot, lang === 'as' ? 'as/ai/' : 'ai/', false],

@@ -205,6 +205,9 @@ export const BUILTIN_NAMES = {
   toNumber: 'সংখ্যা',
   toText: 'পাঠ',
   toInteger: 'পূৰ্ণাংক',
+  split: 'বিভাজন',
+  join: 'যোৰা',
+  contains: 'আছে',
   append: 'সংযোজন',
   input: 'সোধা',
 } as const;
@@ -218,6 +221,9 @@ export const BUILTIN_ROMAN: Readonly<Record<BuiltinKey, readonly string[]>> = {
   toNumber: ['xonkhya', 'sonkhya', 'sankhya', 'xongkhya'],
   toText: ['path', 'paath'],
   toInteger: ['purnanko', 'purnanka', 'purnank'],
+  split: ['bibhajon', 'bibhajan'],
+  join: ['jura', 'jora', 'zura', 'zora'],
+  contains: ['ase', 'aase', 'ache'],
   append: ['xonjojon', 'sonjojon', 'sanjojan'],
   input: ['xudha', 'sudha', 'xodha', 'sodha'],
 };

@@ -71,6 +71,8 @@ You can run it without installing anything in the [playground](https://asomiya.c
 
 **No install needed:** open the playground at **[asomiya.codes](https://asomiya.codes)** and press ▶.
 
+Node.js 20+ is only needed to use the CLI or library locally.
+
 Or install the command-line tool:
 
 ```sh

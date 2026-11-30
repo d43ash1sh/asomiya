@@ -7,9 +7,10 @@ import { InMemoryTransport } from '@modelcontextprotocol/server';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { tokenize } from '../../src/lexer/lexer';
 import { runSource } from '../../src/run';
-import { KEYWORD_GLOSSARY } from '../../src/language/glossary';
+import { BUILTIN_NAMES, KEYWORD_GLOSSARY } from '../../src/language/glossary';
 import { MESSAGES } from '../../src/errors/messages';
 import { fromHash } from '../../website/src/playground/share';
+import { hasPython } from '../python/differential';
 import {
   EXAMPLES,
   GUIDE_PROGRAM,
@@ -213,8 +214,11 @@ describe('asomiya_to_python', () => {
     expect(python).toContain('print(');
     expect(text).toContain('```python');
     // The translation prints exactly what the interpreter prints.
-    const py = spawnSync('python3', ['-c', python], { encoding: 'utf8' });
-    if (py.error === undefined) expect(py.stdout).toBe(GUIDE_PROGRAM_OUTPUT);
+    // Skipped when there is no real Python (on Windows, a Store alias for python3 starts but fails).
+    if (hasPython()) {
+      const py = spawnSync('python3', ['-c', python], { encoding: 'utf8' });
+      expect(py.stdout).toBe(GUIDE_PROGRAM_OUTPUT);
+    }
   });
 
   it('reports errors instead of translating', async () => {
@@ -250,7 +254,9 @@ describe('lookup_keyword', () => {
   });
 
   it('lists everything for an empty query, and nothing for nonsense', async () => {
-    expect((await lookup('')).matches.length).toBe(KEYWORD_GLOSSARY.length + 7 + 6);
+    expect((await lookup('')).matches.length).toBe(
+      KEYWORD_GLOSSARY.length + Object.keys(BUILTIN_NAMES).length + 6,
+    );
     const none = await call('lookup_keyword', { query: 'zzzz' });
     expect((none.result.structuredContent as { matches: unknown[] }).matches).toEqual([]);
     expect(none.text).toContain('Nothing matches');
@@ -334,7 +340,10 @@ describe('resources', () => {
       const { data } = await run(source, { input: [...example.input] });
       expect(data.error, example.file).toBeNull();
     }
-    await expect(client.readResource({ uri: 'asomiya://examples/nope' })).rejects.toThrow();
+    // A missing example is "resource not found" (-32602), not an internal error (-32603).
+    await expect(client.readResource({ uri: 'asomiya://examples/nope' })).rejects.toMatchObject({
+      code: -32602,
+    });
   });
 
   it('completes example names', async () => {

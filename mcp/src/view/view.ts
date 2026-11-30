@@ -10,7 +10,7 @@ import {
 import { BUILTIN_NAMES, BUILTIN_ROMAN } from '../../../src/language/glossary';
 import { tokenize } from '../../../src/lexer/lexer';
 import { highlightPython, splitPython } from '../../../website/src/playground/python-highlight';
-import { runProgram, translateProgram, type RunReport } from '../runner';
+import { runProgram, translateProgram, type RunOptions, type RunReport } from '../runner';
 
 function $<T extends HTMLElement>(id: string, type: new () => T): T {
   const el = document.getElementById(id);
@@ -117,7 +117,7 @@ const PY_CLASSES: Readonly<Record<string, string>> = {
 
 function showPython(): void {
   if (pythonBox.hidden) return;
-  const result = translateProgram(editor.value);
+  const result = translateProgram(editor.value, runSettings);
   if (result.python === null) {
     pythonCode.replaceChildren(span('—', null));
     pythonNote.textContent = `Fix the error first: ${result.error?.messageEn ?? ''}`;
@@ -184,7 +184,17 @@ function applyContext(ctx: McpUiHostContext | undefined): void {
   if (ctx?.styles?.variables !== undefined) applyHostStyleVariables(ctx.styles.variables);
 }
 
+// The `digits` and `lang` the assistant passed to run_asomiya, so Run and Python here match it.
+let runSettings: Pick<RunOptions, 'digits' | 'lang'> = {};
+
 app.addEventListener('toolinput', ({ arguments: args }) => {
+  runSettings = {
+    digits:
+      args?.digits === 'auto' || args?.digits === 'assamese' || args?.digits === 'ascii'
+        ? args.digits
+        : undefined,
+    lang: args?.lang === 'as' || args?.lang === 'en' ? args.lang : undefined,
+  };
   if (typeof args?.code === 'string') setCode(args.code);
   if (Array.isArray(args?.input)) {
     inputField.value = args.input.filter((l) => typeof l === 'string').join('\n');
@@ -198,7 +208,7 @@ app.addEventListener('toolresult', (result) => {
   if (isRunReport(result.structuredContent)) show(result.structuredContent);
   else {
     // No structured result (an older host): run it here so the output still shows.
-    show(runProgram(editor.value, { input: inputLines() }));
+    show(runProgram(editor.value, { input: inputLines(), ...runSettings }));
   }
 });
 
@@ -211,7 +221,7 @@ app.addEventListener('hostcontextchanged', applyContext);
 
 runButton.addEventListener('click', () => {
   const source = editor.value;
-  const result = runProgram(source, { input: inputLines() });
+  const result = runProgram(source, { input: inputLines(), ...runSettings });
   show(result);
   // Tell the assistant what the person ran, so it can talk about the edited program.
   const summary = result.ok

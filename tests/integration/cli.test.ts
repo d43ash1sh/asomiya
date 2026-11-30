@@ -135,6 +135,17 @@ describe('options', () => {
     expect(result.stdout).toContain('ভাষা: অসমীয়া');
   });
 
+  it('rejects --ascii-digits together with --assamese-digits', () => {
+    for (const flags of [
+      ['--ascii-digits', '--assamese-digits'],
+      ['--assamese-digits', '--ascii-digits'],
+    ]) {
+      const result = cli(['run', 'examples/hello.asom', ...flags]);
+      expect(result.status, flags.join(' ')).toBe(2);
+      expect(result.stderr).toContain('cannot be used with');
+    }
+  });
+
   it('--max-steps stops long programs', () => {
     const file = tempProgram('যেতিয়ালৈকে (সঁচা) { }\n');
     const result = cli(['run', file, '--max-steps', '1000']);

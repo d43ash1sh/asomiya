@@ -287,7 +287,11 @@ export function renderPage({
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="${SITE.url}/${page.ogImage}" />
     <meta name="theme-color" content="#fafaf9" />
+    <link rel="icon" href="${rel(page.url, 'favicon.ico')}" sizes="any" />
     <link rel="icon" href="${rel(page.url, 'favicon.svg')}" type="image/svg+xml" />
+    <link rel="icon" href="${rel(page.url, 'icon-48.png')}" type="image/png" sizes="48x48" />
+    <link rel="icon" href="${rel(page.url, 'icon-192.png')}" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="${rel(page.url, 'apple-touch-icon.png')}" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="${FONTS}" />

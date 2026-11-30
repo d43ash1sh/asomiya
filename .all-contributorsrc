@@ -41,7 +41,10 @@
       "avatar_url": "https://avatars.githubusercontent.com/siddharthaborah",
       "profile": "https://github.com/siddharthaborah",
       "contributions": [
-        "code"
+        "code",
+        "bug",
+        "test",
+        "doc"
       ]
     },
     {
@@ -63,5 +66,6 @@
         "test"
       ]
     }
-  ]
+  ],
+  "commitType": "docs"
 }

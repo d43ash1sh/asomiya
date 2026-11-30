@@ -4815,6 +4815,10 @@ a.ds-tile:hover {
   margin-top: 24px;
 }
 
+.ds-ask .ds-actions {
+  justify-content: center;
+}
+
 .ds-small {
   margin-top: 40px;
   font-size: 13.5px;

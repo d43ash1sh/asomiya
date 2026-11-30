@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.5.1] — 2026-11-30
+
 ### Security
 
 - **R022, output limit.** A short print loop such as `যেতিয়ালৈকে (সঁচা) { কোৱা("…") }` could build
@@ -14,8 +16,37 @@ All notable changes to this project are documented here. The format follows
   with R022: `runSource`, the playground, the MCP server and the VS Code extension. The terminal
   streams its output and is unchanged (`maxOutput` option, default `Infinity` on `Interpreter`).
 
+### Fixed
+
+- **Wrong line in a host-error message** (#29): after a function call returned, a later top-level
+  stack overflow (R018/R019) pointed at that old call, and the REPL kept it across inputs. The
+  call position is now reset for each run and restored when a call ends.
+- **`--ascii-digits` with `--assamese-digits`** (#33): the CLI silently picked one. It now stops
+  with a usage error (exit code 2).
+- **MCP server** (#31): reading an unknown example is now "resource not found" (`-32602`) instead
+  of an internal error, and the in-chat playground keeps the `digits` and `lang` the assistant
+  asked for when you press Run or open the Python view.
+- **VS Code extension** (#32): errors no longer reappear for a file closed within 250 ms of an
+  edit, the Python preview no longer keeps timers and open-file entries after it closes, and the
+  panel goes back to "running" after Ctrl+D.
+- **Website playground** (#34): if the worker fails to load or start (for example offline), Run
+  and the Python view say so straight away instead of waiting out the timeout.
+- **Tests** (#30): the MCP Python check is skipped on Windows when `python3` is only the
+  Microsoft Store shortcut.
+
 ### Added
 
+- Examples: added `examples/guess.asom` (number-guessing game with `সোধা`), `examples/text.asom`
+  (text indexing and grapheme clusters), `examples/marks.asom`, and `examples/marks_roman.asom`
+  (student marks calculator in both scripts) (#7).
+- **Text built-ins** (#10): `বিভাজন` (`bibhajon`, split text), `যোৰা` (`jura`, join a list of
+  texts), and `আছে` (`ase`, check whether text contains another). `বিভাজন` and `আছে` operate on
+  grapheme-cluster boundaries so Assamese conjuncts and vowel signs never split mid-cluster.
+  Includes Python translation, VS Code support, website docs, and differential tests.
+- **Maths built-ins** (#8): `পৰমমান` (`poromman`, absolute value), `আসন্ন` (`axonno`, round to
+  nearest whole number), `সৰ্বোচ্চ` (`xorbosso`, largest of two or more numbers), and `সৰ্বনিম্ন`
+  (`xorbonimno`, smallest of two or more numbers), with Python translation, editor support, and
+  docs.
 - **`আঁতৰোৱা` (`atorowa`) list removal built-in** (#9): `আঁতৰোৱা(তালিকা)` removes and returns the
   last element of a list, and `আঁতৰোৱা(তালিকা, সূচী)` removes and returns the element at `সূচী`.
   Added runtime error **R023** for removing from an empty list, Python translation (`remove_at`),
@@ -34,6 +65,8 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- Docs: recorded Assamese-speaker language review notes on provisional keywords in
+  `docs/KEYWORDS.md` (#5).
 - Errors: polished Assamese diagnostic wording in `src/errors/messages.ts` (`L004`, `L006`, `P003`,
   `P006`, `R008`–`R011`, `R018`, `R021`) into clearer, more natural student-friendly Assamese and
   regenerated `docs/ERRORS.md` (#6).

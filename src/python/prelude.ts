@@ -470,6 +470,126 @@ def integer(value):
     ['math'],
   ),
 
+  abs_num: h(
+    `
+def abs_num(value):
+    """পৰমমান: absolute value of a number."""
+    if kind(value) != "number":
+        fail("R014", f"abs needs a number, not {kind(value)}")
+    result = abs(value)
+    return 0.0 if result == 0 else result`,
+    ['kind', 'fail'],
+  ),
+
+  round_num: h(
+    `
+def round_num(value):
+    """আসন্ন: rounds to the nearest whole number (halves round toward +infinity)."""
+    if kind(value) != "number":
+        fail("R014", f"round needs a number, not {kind(value)}")
+    if value != value or value in (math.inf, -math.inf) or abs(value) >= 4503599627370496.0:
+        return 0.0 if value == 0 else value
+    f = math.floor(value)
+    r = f + 1.0 if value - f >= 0.5 else f
+    return 0.0 if r == 0 else float(r)`,
+    ['kind', 'fail'],
+    ['math'],
+  ),
+
+  max_num: h(
+    `
+def max_num(*args):
+    """সৰ্বোচ্চ: largest of two or more numbers."""
+    if len(args) < 2:
+        fail("R006", f"max expects at least 2 arguments, got {len(args)}")
+    for v in args:
+        if kind(v) != "number":
+            fail("R014", f"max needs numbers, not {kind(v)}")
+    for v in args:
+        if v != v:
+            return v
+    result = max(args)
+    return 0.0 if result == 0 else result`,
+    ['kind', 'fail'],
+  ),
+
+  min_num: h(
+    `
+def min_num(*args):
+    """সৰ্বনিম্ন: smallest of two or more numbers."""
+    if len(args) < 2:
+        fail("R006", f"min expects at least 2 arguments, got {len(args)}")
+    for v in args:
+        if kind(v) != "number":
+            fail("R014", f"min needs numbers, not {kind(v)}")
+    for v in args:
+        if v != v:
+            return v
+    result = min(args)
+    return 0.0 if result == 0 else result`,
+    ['kind', 'fail'],
+  ),
+
+  split_text: h(
+    `
+def split_text(value, sep):
+    """বিভাজন: splits text on grapheme-cluster boundaries."""
+    if kind(value) != "string" or kind(sep) != "string":
+        fail("R014", "split needs two text values")
+    clusters = [unicodedata.normalize("NFC", g) for g in graphemes(value)]
+    sep_clusters = [unicodedata.normalize("NFC", g) for g in graphemes(sep)]
+    if not sep_clusters:
+        return clusters
+    out = []
+    start = 0
+    i = 0
+    n = len(sep_clusters)
+    while i <= len(clusters) - n:
+        if clusters[i:i + n] == sep_clusters:
+            out.append(unicodedata.normalize("NFC", "".join(clusters[start:i])))
+            i += n
+            start = i
+        else:
+            i += 1
+    out.append(unicodedata.normalize("NFC", "".join(clusters[start:])))
+    return out`,
+    ['kind', 'fail', 'graphemes'],
+    ['unicodedata'],
+  ),
+
+  join_text: h(
+    `
+def join_text(items, sep):
+    """যোৰা: joins a list of text values with a separator."""
+    if kind(items) != "list" or kind(sep) != "string":
+        fail("R014", "join needs a list and a text separator")
+    for item in items:
+        if kind(item) != "string":
+            fail("R014", f"join needs a list of text, got {kind(item)}")
+    return unicodedata.normalize("NFC", sep.join(items))`,
+    ['kind', 'fail'],
+    ['unicodedata'],
+  ),
+
+  contains_text: h(
+    `
+def contains_text(value, sub):
+    """আছে: checks whether text contains sub on grapheme-cluster boundaries."""
+    if kind(value) != "string" or kind(sub) != "string":
+        fail("R014", "contains needs two text values")
+    clusters = [unicodedata.normalize("NFC", g) for g in graphemes(value)]
+    sub_clusters = [unicodedata.normalize("NFC", g) for g in graphemes(sub)]
+    if not sub_clusters:
+        return True
+    n = len(sub_clusters)
+    for i in range(len(clusters) - n + 1):
+        if clusters[i:i + n] == sub_clusters:
+            return True
+    return False`,
+    ['kind', 'fail', 'graphemes'],
+    ['unicodedata'],
+  ),
+
   append: h(
     `
 def append(items, value):

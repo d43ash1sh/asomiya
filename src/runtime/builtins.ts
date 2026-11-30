@@ -6,6 +6,8 @@ import { reprValue } from './display';
 import { MAX_LIST_LENGTH, MAX_TEXT_LENGTH } from './limits';
 import {
   NULL,
+  bool,
+  list,
   num,
   str,
   type BuiltinContext,
@@ -88,6 +90,142 @@ const toInteger = builtin(BUILTIN_NAMES.toInteger, 1, 1, (args, ctx) => {
   return num(Math.trunc(x.value) + 0); // `+ 0` turns -0 into 0
 });
 
+const abs = builtin(BUILTIN_NAMES.abs, 1, 1, (args, ctx) => {
+  const x = argAt(args, 0);
+  if (x.kind !== 'number') return typeError(BUILTIN_NAMES.abs, 0, ['number'], x, ctx);
+  return num(Math.abs(x.value) + 0);
+});
+
+const round = builtin(BUILTIN_NAMES.round, 1, 1, (args, ctx) => {
+  const x = argAt(args, 0);
+  if (x.kind !== 'number') return typeError(BUILTIN_NAMES.round, 0, ['number'], x, ctx);
+  return num(Math.round(x.value) + 0);
+});
+
+function extrema(
+  name: string,
+  pick: (...values: number[]) => number,
+  args: readonly Value[],
+  ctx: BuiltinContext,
+): NumberValue {
+  const numbers: number[] = [];
+  for (let i = 0; i < args.length; i++) {
+    const v = argAt(args, i);
+    if (v.kind !== 'number') return typeError(name, i, ['number'], v, ctx);
+    numbers.push(v.value);
+  }
+  const result = pick(...numbers);
+  return num(result === 0 ? 0 : result);
+}
+
+const max = builtin(BUILTIN_NAMES.max, 2, Infinity, (args, ctx) =>
+  extrema(BUILTIN_NAMES.max, Math.max, args, ctx),
+);
+
+const min = builtin(BUILTIN_NAMES.min, 2, Infinity, (args, ctx) =>
+  extrema(BUILTIN_NAMES.min, Math.min, args, ctx),
+);
+function matchGraphemesAt(
+  haystack: readonly string[],
+  needle: readonly string[],
+  at: number,
+): boolean {
+  if (at + needle.length > haystack.length) return false;
+  for (let j = 0; j < needle.length; j++) {
+    if (haystack[at + j] !== needle[j]) return false;
+  }
+  return true;
+}
+
+const split = builtin(BUILTIN_NAMES.split, 2, 2, (args, ctx) => {
+  const textVal = argAt(args, 0);
+  if (textVal.kind !== 'string') return typeError(BUILTIN_NAMES.split, 0, ['string'], textVal, ctx);
+  const sepVal = argAt(args, 1);
+  if (sepVal.kind !== 'string') return typeError(BUILTIN_NAMES.split, 1, ['string'], sepVal, ctx);
+
+  ctx.chargeFor(textVal.value.length + sepVal.value.length);
+  const clusters = graphemes(textVal.value).map((g) => g.normalize('NFC'));
+  const sepClusters = graphemes(sepVal.value).map((g) => g.normalize('NFC'));
+
+  if (sepClusters.length === 0) {
+    if (clusters.length > MAX_LIST_LENGTH) {
+      throw runtimeError('R019', { type: 'list', limit: MAX_LIST_LENGTH }, ctx.callSpan);
+    }
+    return list(clusters.map(str));
+  }
+
+  const parts: StringValue[] = [];
+  let start = 0;
+  let i = 0;
+  while (i <= clusters.length - sepClusters.length) {
+    if (matchGraphemesAt(clusters, sepClusters, i)) {
+      if (parts.length >= MAX_LIST_LENGTH) {
+        throw runtimeError('R019', { type: 'list', limit: MAX_LIST_LENGTH }, ctx.callSpan);
+      }
+      parts.push(str(clusters.slice(start, i).join('').normalize('NFC')));
+      i += sepClusters.length;
+      start = i;
+    } else {
+      i++;
+    }
+  }
+  if (parts.length >= MAX_LIST_LENGTH) {
+    throw runtimeError('R019', { type: 'list', limit: MAX_LIST_LENGTH }, ctx.callSpan);
+  }
+  parts.push(str(clusters.slice(start).join('').normalize('NFC')));
+  return list(parts);
+});
+
+const join = builtin(BUILTIN_NAMES.join, 2, 2, (args, ctx) => {
+  const target = argAt(args, 0);
+  if (target.kind !== 'list') return typeError(BUILTIN_NAMES.join, 0, ['list'], target, ctx);
+  const sepVal = argAt(args, 1);
+  if (sepVal.kind !== 'string') return typeError(BUILTIN_NAMES.join, 1, ['string'], sepVal, ctx);
+
+  ctx.chargeFor(target.elements.length + sepVal.value.length);
+  const parts: string[] = [];
+  let totalLength =
+    target.elements.length > 1 ? (target.elements.length - 1) * sepVal.value.length : 0;
+  if (totalLength > MAX_TEXT_LENGTH) {
+    throw runtimeError('R019', { type: 'string', limit: MAX_TEXT_LENGTH }, ctx.callSpan);
+  }
+  for (const el of target.elements) {
+    if (el.kind !== 'string') return typeError(BUILTIN_NAMES.join, 0, ['string'], el, ctx);
+    totalLength += el.value.length;
+    ctx.chargeFor(el.value.length);
+    if (totalLength > MAX_TEXT_LENGTH) {
+      throw runtimeError('R019', { type: 'string', limit: MAX_TEXT_LENGTH }, ctx.callSpan);
+    }
+    parts.push(el.value);
+  }
+  const joined = parts.join(sepVal.value).normalize('NFC');
+  if (joined.length > MAX_TEXT_LENGTH) {
+    throw runtimeError('R019', { type: 'string', limit: MAX_TEXT_LENGTH }, ctx.callSpan);
+  }
+  return str(joined);
+});
+
+const contains = builtin(BUILTIN_NAMES.contains, 2, 2, (args, ctx) => {
+  const textVal = argAt(args, 0);
+  if (textVal.kind !== 'string') {
+    return typeError(BUILTIN_NAMES.contains, 0, ['string'], textVal, ctx);
+  }
+  const subVal = argAt(args, 1);
+  if (subVal.kind !== 'string') {
+    return typeError(BUILTIN_NAMES.contains, 1, ['string'], subVal, ctx);
+  }
+
+  ctx.chargeFor(textVal.value.length + subVal.value.length);
+  const clusters = graphemes(textVal.value).map((g) => g.normalize('NFC'));
+  const subClusters = graphemes(subVal.value).map((g) => g.normalize('NFC'));
+
+  if (subClusters.length === 0) return bool(true);
+  for (let i = 0; i <= clusters.length - subClusters.length; i++) {
+    if (matchGraphemesAt(clusters, subClusters, i)) return bool(true);
+  }
+  return bool(false);
+});
+
 const append = builtin(BUILTIN_NAMES.append, 2, 2, (args, ctx) => {
   const target = argAt(args, 0);
   if (target.kind !== 'list') return typeError(BUILTIN_NAMES.append, 0, ['list'], target, ctx);
@@ -146,6 +284,13 @@ export function createBuiltins(): ReadonlyMap<string, BuiltinFunctionValue> {
     toNumber,
     toText,
     toInteger,
+    abs,
+    round,
+    max,
+    min,
+    split,
+    join,
+    contains,
     append,
     remove,
     input,

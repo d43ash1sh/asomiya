@@ -1,0 +1,40 @@
+name: Link check
+
+# Every Monday, checks that the links in the docs and READMEs still work, and opens an issue
+# listing the broken ones.
+on:
+  schedule:
+    - cron: '41 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - id: lychee
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: >-
+            --no-progress --max-concurrency 8 --timeout 20 --max-retries 2
+            --accept 200,201,202,203,204,206,301,302,303,307,308,403,429
+            --exclude 'localhost' --exclude 'linkedin.com' --exclude 'instagram.com'
+            --exclude 'buymeacoffee.com' --exclude '^file:'
+            './README.md' './README.as.md' './docs/**/*.md' './CHANGELOG.md' './mcp/README.md'
+          fail: false
+          output: lychee-report.md
+      - name: Open an issue if links are broken
+        if: steps.lychee.outputs.exit_code != 0
+        uses: peter-evans/create-issue-from-file@e8ef132d6df98ed982188e460ebb3b5d4ef3a9cd # v5.0.1
+        with:
+          title: Broken links found
+          content-filepath: lychee-report.md
+          labels: documentation

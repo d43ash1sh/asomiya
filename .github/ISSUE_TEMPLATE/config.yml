@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security problem privately
+    url: https://github.com/d43ash1sh/asomiya/security/advisories/new
+    about: Please don't open a public issue for a security problem.
+  - name: Review words in Assamese
+    url: https://asomiya.codes/join/
+    about: Assamese speakers can help check keywords and messages, no coding needed.

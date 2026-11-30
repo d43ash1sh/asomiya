@@ -1,0 +1,33 @@
+name: Bug report
+description: Something doesn't work the way it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you run, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: Program that shows the problem
+      description: The smallest Asomiya program that does it, with any error message.
+      render: text
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did you run it?
+      options:
+        - Playground (asomiya.codes)
+        - Web editor (editor.asomiya.codes)
+        - CLI (npm package)
+        - VS Code extension
+        - MCP server
+        - Somewhere else
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: 'For the CLI: run `asomiya --version`.'

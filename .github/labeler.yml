@@ -1,0 +1,36 @@
+# Labels a pull request by the files it changes (see .github/workflows/labeler.yml).
+website:
+  - changed-files:
+      - any-glob-to-any-file: ['website/**']
+language:
+  - changed-files:
+      - any-glob-to-any-file:
+          [
+            'src/**',
+            'docs/LANGUAGE_SPEC.md',
+            'docs/GRAMMAR.md',
+            'docs/KEYWORDS.md',
+            'docs/ROMAN.md',
+          ]
+vscode:
+  - changed-files:
+      - any-glob-to-any-file: ['editors/vscode/**']
+mcp:
+  - changed-files:
+      - any-glob-to-any-file: ['mcp/**']
+cli:
+  - changed-files:
+      - any-glob-to-any-file: ['src/cli/**']
+documentation:
+  - changed-files:
+      - any-glob-to-any-file: ['docs/**', '*.md', 'examples/**']
+tests:
+  - changed-files:
+      - any-glob-to-any-file: ['tests/**']
+ci:
+  - changed-files:
+      - any-glob-to-any-file: ['.github/**']
+dependencies:
+  - changed-files:
+      - any-glob-to-any-file:
+          ['package.json', 'package-lock.json', 'mcp/package.json', 'editors/vscode/package.json']

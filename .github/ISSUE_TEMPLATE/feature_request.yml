@@ -1,0 +1,17 @@
+name: Idea or new word
+description: A new feature, built-in or keyword.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should Asomiya do?
+      description: For a new word, give the Assamese word, how it is spelled in English letters, and an example sentence showing its everyday meaning.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example
+      description: A short program that would use it.
+      render: text

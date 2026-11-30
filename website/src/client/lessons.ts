@@ -8,6 +8,8 @@ import { LESSONS, UI, type Lesson, type Text } from './lessons-data';
 import { load, save } from './storage';
 
 const DONE_KEY = 'asomiya-lessons-done';
+/** Set once the visitor has pressed Start (or finished anything): the welcome card never returns by itself. */
+const WELCOMED_KEY = 'asomiya-lessons-welcomed';
 /** After this many wrong tries, "Show the answer" appears. */
 const ANSWER_AFTER = 2;
 
@@ -77,6 +79,8 @@ function setupLessons(): void {
   let failures = 0;
   let hintOpen = false;
   let finished = false;
+  /** 'welcome' is the card for first-time visitors (and the list of all lessons); 'lesson' is a lesson. */
+  let view: 'welcome' | 'lesson' = 'lesson';
 
   const first = LESSONS[0];
   if (first === undefined) return;
@@ -85,12 +89,15 @@ function setupLessons(): void {
 
   // A link like /lessons/#4 opens lesson 4; otherwise start at the first lesson not done yet.
   const fromHash = Number.parseInt(location.hash.replace('#', ''), 10);
-  if (Number.isInteger(fromHash) && fromHash >= 1 && fromHash <= LESSONS.length) {
+  const deepLink = Number.isInteger(fromHash) && fromHash >= 1 && fromHash <= LESSONS.length;
+  if (deepLink) {
     index = fromHash - 1;
   } else {
     const firstOpen = LESSONS.findIndex((l) => !done.has(l.id));
     index = firstOpen === -1 ? 0 : firstOpen;
   }
+  // First visit with no link to a lesson: show the welcome card before anything else.
+  if (!deepLink && done.size === 0 && load(WELCOMED_KEY) !== '1') view = 'welcome';
 
   const cheer = (reaction: 'delighted' | 'wink' | 'surprised'): void => {
     document.dispatchEvent(new CustomEvent('asomiya:mascot', { detail: reaction }));
@@ -116,6 +123,8 @@ function setupLessons(): void {
   };
 
   const goTo = (i: number): void => {
+    view = 'lesson';
+    save(WELCOMED_KEY, '1');
     index = Math.max(0, Math.min(LESSONS.length - 1, i));
     failures = 0;
     hintOpen = false;
@@ -127,6 +136,62 @@ function setupLessons(): void {
     history.replaceState(null, '', `#${index + 1}`);
     render();
     say(ui.runPrompt, 'idle');
+  };
+
+  /** The welcome card: what the lessons are, the list of all ten, and one big button. */
+  const renderWelcome = (): void => {
+    count.textContent = ui.progress(done.size, LESSONS.length);
+    title.textContent = ui.welcomeTitle;
+    steps.replaceChildren();
+    say('', 'idle');
+
+    const intro = el('p', 'lesson-welcome-intro', ui.welcomeIntro);
+    const meta = el('p', 'lesson-note', ui.welcomeMeta);
+    const list = el('ol', 'lesson-list');
+    LESSONS.forEach((lesson, i) => {
+      const item = el('li');
+      const button = el('button', 'lesson-list-item');
+      button.type = 'button';
+      const number = el('span', 'lesson-list-number', String(i + 1));
+      number.setAttribute('aria-hidden', 'true');
+      button.append(number, el('span', 'lesson-list-title', text(lesson.title)));
+      if (done.has(lesson.id)) {
+        const tick = el('span', 'lesson-list-done', '✓');
+        tick.setAttribute('aria-hidden', 'true');
+        button.append(tick);
+        button.classList.add('is-done');
+      }
+      button.addEventListener('click', () => {
+        goTo(i);
+      });
+      item.append(button);
+      list.append(item);
+    });
+    const section = el('section', 'lesson-section');
+    section.append(el('h2', 'lesson-label', ui.welcomeList), list);
+
+    // The Start button comes first, so it is on screen without scrolling.
+    const startAt = Math.max(
+      0,
+      LESSONS.findIndex((l) => !done.has(l.id)),
+    );
+    const resuming = done.size > 0 && done.size < LESSONS.length;
+    const start = el(
+      'button',
+      'btn btn-primary',
+      resuming ? ui.welcomeContinue(startAt + 1) : ui.welcomeStart,
+    );
+    start.type = 'button';
+    start.addEventListener('click', () => {
+      goTo(resuming ? startAt : 0);
+    });
+    const playground = el('a', 'btn btn-ghost btn-sm', ui.welcomePlayground);
+    playground.href = '../playground/';
+    const buttons = el('div', 'lesson-buttons lesson-welcome-buttons');
+    buttons.append(start, playground);
+
+    content.replaceChildren(intro, meta, buttons, section);
+    actions.replaceChildren();
   };
 
   const renderSteps = (): void => {
@@ -176,6 +241,14 @@ function setupLessons(): void {
         ui.resetButton,
         () => {
           goTo(index);
+        },
+        'btn btn-ghost btn-sm',
+      ),
+      button(
+        ui.allLessons,
+        () => {
+          view = 'welcome';
+          render();
         },
         'btn btn-ghost btn-sm',
       ),
@@ -256,6 +329,10 @@ function setupLessons(): void {
   };
 
   const render = (): void => {
+    if (view === 'welcome') {
+      renderWelcome();
+      return;
+    }
     const lesson = lessonAt(index);
     count.textContent = `${ui.lesson(index + 1, LESSONS.length)}  ·  ${ui.progress(done.size, LESSONS.length)}`;
     title.textContent = text(lesson.title);
@@ -266,6 +343,7 @@ function setupLessons(): void {
 
   // ── after every run: is it right? ───────────────────────────────────
   document.addEventListener('asomiya:run-finished', (event) => {
+    if (view !== 'lesson') return;
     const detail = (event as CustomEvent<{ source: string; output: string; error: string | null }>)
       .detail;
     const lesson = lessonAt(index);
@@ -296,7 +374,14 @@ function setupLessons(): void {
     }
   });
 
-  goTo(index);
+  if (view === 'welcome') {
+    // Behind the card the editor shows the first lesson's code, so the page is not empty.
+    setEditor(lessonAt(index).starter);
+    stdin.value = lessonAt(index).stdin ?? '';
+    render();
+  } else {
+    goTo(index);
+  }
 }
 
 setupLessons();

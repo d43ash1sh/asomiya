@@ -5521,3 +5521,71 @@ html[lang='as'] .lesson-title {
 .ds-lessons .ds-actions {
   margin: 24px 0 56px;
 }
+
+/* The welcome card on the lessons page. */
+.lesson-welcome-intro {
+  margin: 0;
+  color: var(--ink-2);
+  line-height: 1.65;
+}
+
+.lesson-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lesson-list-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 500 0.95rem var(--font);
+  text-align: left;
+  cursor: pointer;
+}
+
+html[lang='as'] .lesson-list-item {
+  font-family: var(--font-as);
+}
+
+.lesson-list-item:hover {
+  border-color: var(--ink-3);
+}
+
+.lesson-list-number {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--mist-2);
+  color: var(--ink-2);
+  font: 600 0.8rem var(--font);
+}
+
+.lesson-list-title {
+  flex: 1;
+}
+
+.lesson-list-done {
+  color: var(--tea);
+  font-weight: 700;
+}
+
+.lesson-list-item.is-done .lesson-list-number {
+  background: var(--tea-soft);
+  color: var(--tea);
+}
+
+.lesson-welcome-buttons {
+  align-items: center;
+}

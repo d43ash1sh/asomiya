@@ -6,6 +6,19 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.6.0] — 2026-11-30
+
+### Added
+
+- **Maths built-ins** (#8): `পৰমমান` (`poromman`, absolute value), `আসন্ন` (`axonno`, round to
+  nearest whole number), `সৰ্বোচ্চ` (`xorbosso`, largest of two or more numbers), and `সৰ্বনিম্ন`
+  (`xorbonimno`, smallest of two or more numbers), with Python translation, editor support, and
+  docs.
+- **`আঁতৰোৱা` (`atorowa`) list removal built-in** (#9): `আঁতৰোৱা(তালিকা)` removes and returns the
+  last element of a list, and `আঁতৰোৱা(তালিকা, সূচী)` removes and returns the element at `সূচী`.
+  Added runtime error **R023** for removing from an empty list, Python translation (`remove_at`),
+  VS Code support, and docs.
+
 ## [0.5.1] — 2026-11-30
 
 ### Security
@@ -43,14 +56,6 @@ All notable changes to this project are documented here. The format follows
   texts), and `আছে` (`ase`, check whether text contains another). `বিভাজন` and `আছে` operate on
   grapheme-cluster boundaries so Assamese conjuncts and vowel signs never split mid-cluster.
   Includes Python translation, VS Code support, website docs, and differential tests.
-- **Maths built-ins** (#8): `পৰমমান` (`poromman`, absolute value), `আসন্ন` (`axonno`, round to
-  nearest whole number), `সৰ্বোচ্চ` (`xorbosso`, largest of two or more numbers), and `সৰ্বনিম্ন`
-  (`xorbonimno`, smallest of two or more numbers), with Python translation, editor support, and
-  docs.
-- **`আঁতৰোৱা` (`atorowa`) list removal built-in** (#9): `আঁতৰোৱা(তালিকা)` removes and returns the
-  last element of a list, and `আঁতৰোৱা(তালিকা, সূচী)` removes and returns the element at `সূচী`.
-  Added runtime error **R023** for removing from an empty list, Python translation (`remove_at`),
-  VS Code support, and docs.
 - **Two-word `ঘূৰাই দিয়া` for return** (`ghurai diya`, `ghurai dia`): the lexer now joins `ঘূৰাই`
   followed by horizontal whitespace and `দিয়া` into the same `return` token as `ঘূৰাইদিয়া`, while
   keeping the one-word form working (#4).

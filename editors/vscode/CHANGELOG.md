@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0
+
+- Colours, hover help and completions for the new built-ins: `পৰমমান`, `আসন্ন`, `সৰ্বোচ্চ`, `সৰ্বনিম্ন`
+  (maths), `বিভাজন`, `যোৰা`, `আছে` (text) and `আঁতৰোৱা` (remove from a list). Runs on Asomiya 0.6.0.
+
 ## 0.4.1
 
 - Fixes: errors no longer reappear for a file closed just after an edit, the Python preview cleans up

@@ -5101,15 +5101,17 @@ a.ds-tile:hover {
 }
 
 .foot-mark {
-  height: 15.6vw;
-  max-height: 210px;
+  /* Room above the letters for the logo on the "i". */
+  padding-top: 3vw;
+  height: 18.6vw;
+  max-height: 250px;
   overflow: hidden;
   margin-top: 8px;
   user-select: none;
   pointer-events: none;
 }
 
-.foot-mark span {
+.foot-mark > span {
   display: block;
   font: 700 min(26vw, 350px) / 0.8 var(--display);
   letter-spacing: -0.055em;
@@ -5118,7 +5120,7 @@ a.ds-tile:hover {
   white-space: nowrap;
 }
 
-:root[data-theme='dark'] .foot-mark span {
+:root[data-theme='dark'] .foot-mark > span {
   color: #2a2522;
 }
 
@@ -5126,11 +5128,112 @@ a.ds-tile:hover {
   transform: none;
 }
 
-.js-motion .foot-mark[data-reveal] span {
+.js-motion .foot-mark[data-reveal] > span {
   transform: translateY(35%);
   transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.js-motion .foot-mark[data-reveal].is-in span {
+.js-motion .foot-mark[data-reveal].is-in > span {
   transform: none;
+}
+
+/* ── The logo as the dot of the footer's "i" (website/lib/mascot.mjs) ─ */
+
+.foot-i {
+  position: relative;
+  display: inline-block;
+}
+
+.foot-logo {
+  --lean-x: 0deg;
+  --lean-y: 0deg;
+  position: absolute;
+  left: 50%;
+  /* Just above the top of the dotless ı, where the dot of an i would be. */
+  bottom: 0.595em;
+  width: 0.21em;
+  translate: -50% 0;
+  pointer-events: auto;
+  cursor: pointer;
+  perspective: 3em;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.foot-logo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  transform: rotateY(var(--lean-x)) rotateX(var(--lean-y));
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* The keys: the same colours as the logo in the header. */
+.lk-edge {
+  fill: var(--line-2);
+}
+
+.lk-top {
+  fill: var(--mist-2);
+  stroke: var(--line-2);
+  stroke-width: 1.2;
+}
+
+.lk-letter {
+  font: 700 22px var(--font-as);
+  fill: var(--ink);
+}
+
+.lk-main .lk-edge {
+  fill: #d4a032;
+}
+
+.lk-main .lk-top {
+  fill: var(--logo);
+  stroke: #d4a032;
+}
+
+.lk-main .lk-letter {
+  fill: var(--logo-ink);
+}
+
+.lk-face {
+  transition: transform 0.08s ease;
+}
+
+.lk.is-down .lk-face {
+  transform: translateY(3.5px);
+}
+
+.foot-logo:hover .lk-face {
+  transform: translateY(1px);
+}
+
+/* When the footer first comes into view, the logo drops onto the "i". */
+.foot-logo.is-landing svg {
+  animation: foot-logo-land 0.9s cubic-bezier(0.3, 0.75, 0.35, 1) 0.35s both;
+}
+
+@keyframes foot-logo-land {
+  0% {
+    opacity: 0;
+    transform: translateY(-120%);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(6%) scaleY(0.92);
+  }
+  75% {
+    transform: translateY(-4%);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foot-logo svg,
+  .lk-face {
+    transition: none;
+  }
 }

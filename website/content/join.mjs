@@ -115,7 +115,7 @@ const S = {
     rolesLead: 'Every role matters. Start with the one that sounds fun.',
     roles: [
       {
-        icon: 'bug',
+        icon: 'hammer',
         name: 'The Breaker',
         role: 'Tester',
         text: 'Write small programs, try weird things, tell us what felt wrong.',
@@ -125,7 +125,7 @@ const S = {
         go: 'Start testing',
       },
       {
-        icon: 'shield',
+        icon: 'lock',
         name: 'The Hacker',
         role: 'Security researcher',
         text: 'Crash it, freeze it, escape the sandbox. Report it privately and get credited.',
@@ -135,7 +135,7 @@ const S = {
         go: 'See the scope',
       },
       {
-        icon: 'code',
+        icon: 'blocks',
         name: 'The Builder',
         role: 'Contributor',
         text: 'Fix bugs, add built-ins, improve the docs, the editor support or this website.',
@@ -145,7 +145,7 @@ const S = {
         go: 'Set it up',
       },
       {
-        icon: 'chat',
+        icon: 'nib',
         name: 'The Wordsmith',
         role: 'Assamese speaker',
         text: 'Tell us when a keyword or error message doesn’t sound like real Assamese.',
@@ -316,7 +316,7 @@ const S = {
     rolesLead: 'প্ৰতিটো ভূমিকাই গুৰুত্বপূৰ্ণ। যিটো ভাল লাগে তাৰ পৰাই আৰম্ভ কৰক।',
     roles: [
       {
-        icon: 'bug',
+        icon: 'hammer',
         name: 'ভঙা মানুহ',
         role: 'পৰীক্ষক',
         text: 'সৰু প্ৰগ্ৰাম লিখক, অদ্ভুত কিবা চেষ্টা কৰক, কি বেয়া লাগিল জনাওক।',
@@ -326,7 +326,7 @@ const S = {
         go: 'পৰীক্ষা আৰম্ভ কৰক',
       },
       {
-        icon: 'shield',
+        icon: 'lock',
         name: 'হেকাৰ',
         role: 'সুৰক্ষা গৱেষক',
         text: 'বিকল কৰক, স্থবিৰ কৰক, চেণ্ডবক্সৰ পৰা ওলাই যাওক। গোপনে জনাওক আৰু নাম পাওক।',
@@ -336,7 +336,7 @@ const S = {
         go: 'পৰিসৰ চাওক',
       },
       {
-        icon: 'code',
+        icon: 'blocks',
         name: 'নিৰ্মাতা',
         role: 'অৱদানকাৰী',
         text: 'ভুল শুধৰাওক, অন্তৰ্নিৰ্মিত ফাংচন যোগ কৰক, নথি, এডিটৰ বা এই ছাইটটো উন্নত কৰক।',
@@ -346,7 +346,7 @@ const S = {
         go: 'চেটআপ কৰক',
       },
       {
-        icon: 'chat',
+        icon: 'nib',
         name: 'শব্দকাৰ',
         role: 'অসমীয়া ভাষী',
         text: 'কোনো মূল শব্দ বা ভুলৰ বাৰ্তা সঁচা অসমীয়া যেন নালাগিলে জনাওক।',

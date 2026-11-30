@@ -53,10 +53,14 @@ function addExecutionOptions(command: Command): Command {
         .choices(['as', 'en'])
         .default('as'),
     )
-    .option('--ascii-digits', 'always print numbers with 0-9')
-    .option(
-      '--assamese-digits',
-      'always print numbers with ০-৯ (default: ০-৯, or 0-9 for programs in English letters)',
+    .addOption(
+      new Option('--ascii-digits', 'always print numbers with 0-9').conflicts('assameseDigits'),
+    )
+    .addOption(
+      new Option(
+        '--assamese-digits',
+        'always print numbers with ০-৯ (default: ০-৯, or 0-9 for programs in English letters)',
+      ).conflicts('asciiDigits'),
     )
     .option(
       '--max-steps <n>',

@@ -27,6 +27,7 @@ const UI = {
     failed: '✗ Error',
     stopped: '■ Stopped',
     timeout: '■ Stopped: the program ran too long',
+    workerFailed: '✗ The runner could not start. Check your connection and reload the page.',
     empty: '(The program printed nothing)',
     idle: 'Press Run (Ctrl/⌘ + Enter) to see the output here.',
     copied: '🔗 Link copied',
@@ -44,6 +45,7 @@ const UI = {
     failed: '✗ ভুল',
     stopped: '■ ৰখোৱা হ’ল',
     timeout: '■ ৰখোৱা হ’ল: প্ৰগ্ৰামটো বহু সময় চলিল',
+    workerFailed: '✗ চলোৱা অংশটো আৰম্ভ নহ’ল। ইণ্টাৰনেট পৰীক্ষা কৰি পেজটো পুনৰ লোড কৰক।',
     empty: '(প্ৰগ্ৰামটোৱে একো ছপা নকৰিলে)',
     idle: 'ফলাফল চাবলৈ চলাওক টিপক (Ctrl/⌘ + Enter)।',
     copied: '🔗 লিংক কপি হ’ল',
@@ -118,6 +120,12 @@ function getWorker(): Worker {
   created.addEventListener('message', (event: MessageEvent<RunResponse | PythonResponse>) => {
     if (event.data.kind === 'run' && event.data.id === runId) finish(event.data);
   });
+  // A worker that fails to load or start would otherwise leave "Running…" up until the timeout.
+  const failed = (): void => {
+    if (worker === created) stop(t.workerFailed);
+  };
+  created.addEventListener('error', failed);
+  created.addEventListener('messageerror', failed);
   worker = created;
   return created;
 }
@@ -144,6 +152,13 @@ function getPythonWorker(): Worker {
     pythonPending = false;
     showPython(event.data);
   });
+  const failed = (): void => {
+    if (pythonWorker !== created) return;
+    stopPythonWorker();
+    showPython({ kind: 'python', id: pythonId, python: null, error: t.workerFailed }, false);
+  };
+  created.addEventListener('error', failed);
+  created.addEventListener('messageerror', failed);
   pythonWorker = created;
   return created;
 }

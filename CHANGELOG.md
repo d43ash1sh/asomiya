@@ -14,6 +14,24 @@ All notable changes to this project are documented here. The format follows
   with R022: `runSource`, the playground, the MCP server and the VS Code extension. The terminal
   streams its output and is unchanged (`maxOutput` option, default `Infinity` on `Interpreter`).
 
+### Fixed
+
+- **Wrong line in a host-error message** (#29): after a function call returned, a later top-level
+  stack overflow (R018/R019) pointed at that old call, and the REPL kept it across inputs. The
+  call position is now reset for each run and restored when a call ends.
+- **`--ascii-digits` with `--assamese-digits`** (#33): the CLI silently picked one. It now stops
+  with a usage error (exit code 2).
+- **MCP server** (#31): reading an unknown example is now "resource not found" (`-32602`) instead
+  of an internal error, and the in-chat playground keeps the `digits` and `lang` the assistant
+  asked for when you press Run or open the Python view.
+- **VS Code extension** (#32): errors no longer reappear for a file closed within 250 ms of an
+  edit, the Python preview no longer keeps timers and open-file entries after it closes, and the
+  panel goes back to "running" after Ctrl+D.
+- **Website playground** (#34): if the worker fails to load or start (for example offline), Run
+  and the Python view say so straight away instead of waiting out the timeout.
+- **Tests** (#30): the MCP Python check is skipped on Windows when `python3` is only the
+  Microsoft Store shortcut.
+
 ### Added
 
 - **Text built-ins** (#10): `বিভাজন` (`bibhajon`, split text), `যোৰা` (`jura`, join a list of

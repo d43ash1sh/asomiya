@@ -75,11 +75,22 @@ function registerDiagnostics(context: vscode.ExtensionContext): void {
 
   context.subscriptions.push(
     collection,
+    // On deactivation, no check may fire after the collection is gone.
+    {
+      dispose: () => {
+        for (const timer of timers.values()) clearTimeout(timer);
+        timers.clear();
+      },
+    },
     vscode.workspace.onDidOpenTextDocument(update),
     vscode.workspace.onDidChangeTextDocument((e) => {
       soon(e.document);
     }),
     vscode.workspace.onDidCloseTextDocument((doc) => {
+      // A check still waiting for this file would put its errors back after it closed.
+      const key = doc.uri.toString();
+      clearTimeout(timers.get(key));
+      timers.delete(key);
       collection.delete(doc.uri);
     }),
     vscode.workspace.onDidChangeConfiguration((e) => {
@@ -207,6 +218,30 @@ function registerPython(context: vscode.ExtensionContext): void {
 
   context.subscriptions.push(
     changed,
+    {
+      dispose: () => {
+        for (const timer of timers.values()) clearTimeout(timer);
+        timers.clear();
+        open.clear();
+      },
+    },
+    // Forget a preview when either the .asom file or its Python view is closed.
+    vscode.workspace.onDidCloseTextDocument((doc) => {
+      const forget = (source: string, preview: vscode.Uri): void => {
+        const key = preview.toString();
+        clearTimeout(timers.get(key));
+        timers.delete(key);
+        open.delete(source);
+      };
+      if (doc.uri.scheme === PYTHON_SCHEME) {
+        for (const [source, preview] of open) {
+          if (preview.toString() === doc.uri.toString()) forget(source, preview);
+        }
+        return;
+      }
+      const preview = open.get(doc.uri.toString());
+      if (preview !== undefined) forget(doc.uri.toString(), preview);
+    }),
     vscode.workspace.registerTextDocumentContentProvider(PYTHON_SCHEME, {
       onDidChange: changed.event,
       provideTextDocumentContent: render,

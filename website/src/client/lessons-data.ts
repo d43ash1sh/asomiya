@@ -266,6 +266,15 @@ export const UI = {
     keywordsNote:
       'You can type Assamese letters or English letters: ‹কোৱা› and ‹kowa› are the same word.',
     noscript: 'The lessons need JavaScript.',
+    welcomeTitle: 'Learn Asomiya in 10 short lessons',
+    welcomeIntro:
+      'Each lesson teaches one idea and gives you a small task. Write your code in the editor, press Run, and the page checks your answer.',
+    welcomeMeta: 'About 30 minutes · Nothing to install · Works on your phone',
+    welcomeList: 'The lessons',
+    welcomeStart: 'Start lesson 1',
+    welcomeContinue: (n: number) => `Continue with lesson ${n}`,
+    welcomePlayground: 'Or open the playground',
+    allLessons: 'All lessons',
   },
   as: {
     lesson: (n: number, total: number) => `${total}টাৰ ভিতৰত ${n} নং পাঠ`,
@@ -294,5 +303,14 @@ export const UI = {
     finishedRestart: 'পাঠবোৰ আকৌ কৰক',
     keywordsNote: 'অসমীয়া আখৰতো লিখিব পাৰি, ইংৰাজী আখৰতো: ‹কোৱা› আৰু ‹kowa› একেটা শব্দ।',
     noscript: 'পাঠবোৰৰ বাবে JavaScript লাগিব।',
+    welcomeTitle: 'অসমীয়া শিকক, ১০টা চুটি পাঠত',
+    welcomeIntro:
+      "প্ৰতিটো পাঠে এটা কথা শিকায় আৰু এটা সৰু কাম দিয়ে। এডিটৰত ক'ড লিখক, চলাওক টিপক, আৰু পৃষ্ঠাটোৱে আপোনাৰ উত্তৰ পৰীক্ষা কৰিব।",
+    welcomeMeta: 'প্ৰায় ৩০ মিনিট · একো ইনষ্টল কৰিব নালাগে · ফোনতো চলে',
+    welcomeList: 'পাঠবোৰ',
+    welcomeStart: 'পাঠ ১ আৰম্ভ কৰক',
+    welcomeContinue: (n: number) => `পাঠ ${n}-ৰ পৰা আগবঢ়াওক`,
+    welcomePlayground: 'বা প্লেগ্ৰাউণ্ড খোলক',
+    allLessons: 'সকলো পাঠ',
   },
 } as const;

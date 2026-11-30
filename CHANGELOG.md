@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.5.1] — 2026-11-30
+
 ### Security
 
 - **R022, output limit.** A short print loop such as `যেতিয়ালৈকে (সঁচা) { কোৱা("…") }` could build

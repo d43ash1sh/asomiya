@@ -5148,7 +5148,8 @@ a.ds-tile:hover {
   flex-shrink: 0;
   width: 132px;
   height: 132px;
-  margin: 0 0 6px -14px;
+  /* Sits low, its feet tucked against the headline. */
+  margin: 36px 0 -22px -14px;
   padding: 0;
   border: 0;
   background: transparent;
@@ -5197,7 +5198,7 @@ a.ds-tile:hover {
   .page-mascot {
     width: 104px;
     height: 104px;
-    margin-left: -10px;
+    margin: 20px 0 -16px -10px;
   }
 }
 

@@ -12,6 +12,7 @@ import { EXTENSION, SITE, TEAM } from '../site.config.mjs';
 import { highlight } from '../lib/highlight.mjs';
 import { esc, shareHash } from '../lib/html.mjs';
 import { icon } from '../lib/icons.mjs';
+import { pageMascot } from '../lib/mascot.mjs';
 
 // ── the programs shown on the page ──────────────────────────────────────
 
@@ -398,6 +399,7 @@ function body(lang) {
     return `
 <section class="ds-hero">
   <div class="ds-hero-text">
+    ${pageMascot(lang)}
     <h1 class="ds-h1"><span class="ds-h1-as" lang="as">অসমীয়াত প্ৰগ্ৰাম লিখক</span><span class="ds-h1-line">${esc(s.title)}</span></h1>
     <p class="ds-sub">${s.sub}</p>
     <p class="ds-actions">

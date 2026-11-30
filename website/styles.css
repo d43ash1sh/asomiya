@@ -4030,7 +4030,12 @@ pre,
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
   align-items: center;
   gap: 56px;
-  padding: 64px 0 40px;
+  padding: 36px 0 40px;
+}
+
+/* Pinned to the top, so it doesn't drift down when the demo card on the right grows. */
+.ds-hero-text {
+  align-self: start;
 }
 
 .ds-h1 {
@@ -5149,7 +5154,7 @@ a.ds-tile:hover {
   width: 132px;
   height: 132px;
   /* Sits low, its feet tucked against the headline. */
-  margin: 36px 0 -22px -14px;
+  margin: 0 0 -22px -14px;
   padding: 0;
   border: 0;
   background: transparent;
@@ -5198,7 +5203,7 @@ a.ds-tile:hover {
   .page-mascot {
     width: 104px;
     height: 104px;
-    margin: 20px 0 -16px -10px;
+    margin: 0 0 -16px -10px;
   }
 }
 

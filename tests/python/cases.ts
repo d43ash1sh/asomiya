@@ -72,6 +72,16 @@ export const CASES: readonly Case[] = [
     '\x1c5\n\x855\n\u20055\n',
   ),
   c('number of a list fails', `কোৱা(সংখ্যা([1]))`),
+  c(
+    'removing elements from a list',
+    `ধৰা ল = ["ক", "খ", "গ", "ঘ"]
+কোৱা(আঁতৰোৱা(ল), ল)
+কোৱা(আঁতৰোৱা(ল, ১), ল)
+কোৱা(আঁতৰোৱা(ল, ০), আঁতৰোৱা(ল), ল)
+কোৱা(আঁতৰোৱা(ল))`,
+  ),
+  c('removing at bad index fails', `কোৱা(আঁতৰোৱা([1, 2], 5))`),
+  c('removing with non-integer index fails', `কোৱা(আঁতৰোৱা([], 0.5))`),
 
   // ── digits and words ──────────────────────────────────────────────────
   c('assamese digits', `কোৱা(১২৩ + 1, [1, 2.5], সঁচা, মিছা, খালী, পাঠ(-12.5) + "!")`),

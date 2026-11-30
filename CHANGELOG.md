@@ -47,6 +47,10 @@ All notable changes to this project are documented here. The format follows
   nearest whole number), `সৰ্বোচ্চ` (`xorbosso`, largest of two or more numbers), and `সৰ্বনিম্ন`
   (`xorbonimno`, smallest of two or more numbers), with Python translation, editor support, and
   docs.
+- **`আঁতৰোৱা` (`atorowa`) list removal built-in** (#9): `আঁতৰোৱা(তালিকা)` removes and returns the
+  last element of a list, and `আঁতৰোৱা(তালিকা, সূচী)` removes and returns the element at `সূচী`.
+  Added runtime error **R023** for removing from an empty list, Python translation (`remove_at`),
+  VS Code support, and docs.
 - **Two-word `ঘূৰাই দিয়া` for return** (`ghurai diya`, `ghurai dia`): the lexer now joins `ঘূৰাই`
   followed by horizontal whitespace and `দিয়া` into the same `return` token as `ঘূৰাইদিয়া`, while
   keeping the one-word form working (#4).

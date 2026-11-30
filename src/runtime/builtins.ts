@@ -2,6 +2,7 @@ import { runtimeError } from '../errors/runtime-error';
 import { BUILTIN_NAMES, BUILTIN_ROMAN, type BuiltinKey } from '../language/glossary';
 import { ROMAN_TYPE_NAMES, typeName, type ValueKind } from '../language/types';
 import { assameseDigitsToAscii, graphemes } from '../lexer/unicode';
+import { reprValue } from './display';
 import { MAX_LIST_LENGTH, MAX_TEXT_LENGTH } from './limits';
 import {
   NULL,
@@ -235,6 +236,33 @@ const append = builtin(BUILTIN_NAMES.append, 2, 2, (args, ctx) => {
   return NULL;
 });
 
+const remove = builtin(BUILTIN_NAMES.remove, 1, 2, (args, ctx) => {
+  const target = argAt(args, 0);
+  if (target.kind !== 'list') return typeError(BUILTIN_NAMES.remove, 0, ['list'], target, ctx);
+  if (args.length === 1) {
+    if (target.elements.length === 0) throw runtimeError('R023', {}, ctx.callSpan);
+    return target.elements.pop() ?? NULL;
+  }
+  const indexValue = argAt(args, 1);
+  if (indexValue.kind !== 'number' || !Number.isInteger(indexValue.value)) {
+    throw runtimeError(
+      'R011',
+      { value: reprValue(indexValue, ctx.roman ? 'ascii' : 'assamese', 60, ctx.roman) },
+      ctx.argSpans[1] ?? ctx.callSpan,
+    );
+  }
+  if (target.elements.length === 0) throw runtimeError('R023', {}, ctx.callSpan);
+  if (indexValue.value < 0 || indexValue.value >= target.elements.length) {
+    throw runtimeError(
+      'R010',
+      { index: indexValue.value, length: target.elements.length },
+      ctx.argSpans[1] ?? ctx.callSpan,
+    );
+  }
+  const [removed] = target.elements.splice(indexValue.value, 1);
+  return removed ?? NULL;
+});
+
 const input = builtin(BUILTIN_NAMES.input, 0, 1, (args, ctx) => {
   if (ctx.readLine === null) throw runtimeError('R015', {}, ctx.callSpan);
   const prompt = args[0];
@@ -264,6 +292,7 @@ export function createBuiltins(): ReadonlyMap<string, BuiltinFunctionValue> {
     join,
     contains,
     append,
+    remove,
     input,
   };
   const out = new Map<string, BuiltinFunctionValue>();

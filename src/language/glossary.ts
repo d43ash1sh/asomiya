@@ -213,6 +213,7 @@ export const BUILTIN_NAMES = {
   join: 'যোৰা',
   contains: 'আছে',
   append: 'সংযোজন',
+  remove: 'আঁতৰোৱা',
   input: 'সোধা',
 } as const;
 
@@ -233,5 +234,6 @@ export const BUILTIN_ROMAN: Readonly<Record<BuiltinKey, readonly string[]>> = {
   join: ['jura', 'jora', 'zura', 'zora'],
   contains: ['ase', 'aase', 'ache'],
   append: ['xonjojon', 'sonjojon', 'sanjojan'],
+  remove: ['atorowa', 'aatorowa', 'atorua', 'atarowa', 'atarua'],
   input: ['xudha', 'sudha', 'xodha', 'sodha'],
 };

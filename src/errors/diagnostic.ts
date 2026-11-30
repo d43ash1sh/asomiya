@@ -69,6 +69,7 @@ export interface DiagnosticParams {
   R019: { readonly type: 'string' | 'list'; readonly limit: number };
   R020: { readonly name: string };
   R022: { readonly limit: number };
+  R023: Record<string, never>;
   R021: { readonly type: ValueKind };
 }
 

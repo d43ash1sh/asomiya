@@ -81,6 +81,7 @@ const BUILTIN_RESULT: Readonly<Record<BuiltinKey, bigint>> = {
   join: STR,
   contains: BOOL,
   append: NULL,
+  remove: KINDS,
   input: STR | NULL,
 };
 
@@ -98,6 +99,7 @@ const BUILTIN_HELPER: Readonly<Record<BuiltinKey, string>> = {
   join: 'join_text',
   contains: 'contains_text',
   append: 'append',
+  remove: 'remove_at',
   input: 'ask',
 };
 

@@ -42,6 +42,20 @@ describe('built-in functions', () => {
     expect(failCode('সংযোজন("ক", ১)')).toBe('R014');
   });
 
+  it('আঁতৰোৱা — removes and returns last element or element at index', () => {
+    expect(
+      run(
+        'ধৰা ল = [১০, ২০, ৩০, ৪০]\nকোৱা(আঁতৰোৱা(ল), ল)\nকোৱা(আঁতৰোৱা(ল, ১), ল)\nকোৱা(আঁতৰোৱা(ল, ০), ল)',
+      ),
+    ).toBe('৪০ [১০, ২০, ৩০]\n২০ [১০, ৩০]\n১০ [৩০]\n');
+    expect(failCode('আঁতৰোৱা([])')).toBe('R023');
+    expect(failCode('আঁতৰোৱা([], ০)')).toBe('R023');
+    expect(failCode('আঁতৰোৱা([১, ২], ২)')).toBe('R010');
+    expect(failCode('আঁতৰোৱা([১, ২], -১)')).toBe('R010');
+    expect(failCode('আঁতৰোৱা([১, ২], ০.৫)')).toBe('R011');
+    expect(failCode('আঁতৰোৱা("অসম")')).toBe('R014');
+  });
+
   it('বিভাজন, যোৰা, আছে — text helpers respect grapheme clusters', () => {
     expect(run('কোৱা(বিভাজন("আম, কল, লিচু", ", "))')).toBe('["আম", "কল", "লিচু"]\n');
     expect(run('কোৱা(বিভাজন("ক্ষৰ", ""))')).toEqual('["ক্ষ", "ৰ"]\n');

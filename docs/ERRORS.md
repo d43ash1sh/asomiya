@@ -269,3 +269,9 @@ Exit codes: `0` success · `1` the program had an error · `2` bad command-line 
 - **অসমীয়া:** প্ৰগ্ৰামটোৱে অতি বেছি ছপা কৰিলে — সৰ্বোচ্চ ১০০০০০০ আখৰ; কোনো লুপ শেষ নোহোৱাকৈ চলি আছে নেকি চাওক
 - **English:** The program printed too much output — the maximum is 1000000 characters; check for a loop that never ends
 - **Example:** `যেতিয়ালৈকে (সঁচা) { কোৱা("নমস্কাৰ") }`
+
+### R023
+
+- **অসমীয়া:** খালী তালিকাৰ পৰা উপাদান আঁতৰাব নোৱাৰি
+- **English:** Cannot remove an element from an empty list
+- **Example:** `আঁতৰোৱা([])`

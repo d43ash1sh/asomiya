@@ -600,6 +600,26 @@ def append(items, value):
     ['kind', 'fail'],
   ),
 
+  remove_at: h(
+    `
+def remove_at(items, index=UNSET):
+    """আঁতৰোৱা: removes and returns the last element (or element at index) from a list."""
+    if kind(items) != "list":
+        fail("R014", f"remove needs a list, not {kind(items)}")
+    if index is UNSET:
+        if len(items) == 0:
+            fail("R023", "cannot remove from an empty list")
+        return items.pop()
+    if type(index) is not float or not index.is_integer():
+        fail("R011", "an index must be a whole number")
+    if len(items) == 0:
+        fail("R023", "cannot remove from an empty list")
+    if index < 0 or index >= len(items):
+        fail("R010", f"index {number_text(index)} is outside 0..{len(items) - 1}")
+    return items.pop(int(index))`,
+    ['UNSET', 'kind', 'fail', 'number_text'],
+  ),
+
   ask: h(
     `
 def ask(prompt=UNSET):

@@ -77,6 +77,10 @@ Operands are evaluated left to right. There are **no implicit conversions** exce
 | `x[i]`            | তালিকা or পাঠ, integer `i` | zero-based element. For a পাঠ, the `i`-th **grapheme cluster**.                                  |
 | `x[i] = v`        | তালিকা                     | replaces an element. A পাঠ can't be changed.                                                     |
 
+To append to a list, call `সংযোজন(তালিকা, মান)`. To remove and return the last element (or the
+element at a zero-based index), call `আঁতৰোৱা(তালিকা)` or `আঁতৰোৱা(তালিকা, সূচী)` (empty list is
+error R023; out-of-range index is R010).
+
 Any other combination is a type error (R003 / R013).
 
 ### 4.1 Grapheme clusters

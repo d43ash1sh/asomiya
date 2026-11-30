@@ -36,6 +36,9 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- Examples: added `examples/guess.asom` (number-guessing game with `সোধা`), `examples/text.asom`
+  (text indexing and grapheme clusters), `examples/marks.asom`, and `examples/marks_roman.asom`
+  (student marks calculator in both scripts) (#7).
 - **Text built-ins** (#10): `বিভাজন` (`bibhajon`, split text), `যোৰা` (`jura`, join a list of
   texts), and `আছে` (`ase`, check whether text contains another). `বিভাজন` and `আছে` operate on
   grapheme-cluster boundaries so Assamese conjuncts and vowel signs never split mid-cluster.

@@ -1,0 +1,302 @@
+// The interactive lessons page (markup: website/content/lessons.mjs). The editor, the Run button
+// and the output belong to playground.ts; this script puts the lesson text beside them, and after
+// every run (the 'asomiya:run-finished' event) checks the answer and remembers what is done.
+// Everything the learner sees is built from text nodes: lesson text is never inserted as HTML.
+
+import { check, toAssameseDigits } from './lessons-check';
+import { LESSONS, UI, type Lesson, type Text } from './lessons-data';
+import { load, save } from './storage';
+
+const DONE_KEY = 'asomiya-lessons-done';
+/** After this many wrong tries, "Show the answer" appears. */
+const ANSWER_AFTER = 2;
+
+const lang: keyof Text = document.documentElement.lang === 'as' ? 'as' : 'en';
+const ui = UI[lang];
+
+function byId(id: string): HTMLElement | null {
+  return document.getElementById(id);
+}
+
+function textarea(id: string): HTMLTextAreaElement | null {
+  const node = document.getElementById(id);
+  return node instanceof HTMLTextAreaElement ? node : null;
+}
+
+/** ‹code› in lesson text becomes <code>; everything else is plain text. */
+function richText(parent: HTMLElement, text: string): void {
+  const parts = text.split(/‹([^›]*)›/);
+  parts.forEach((part, i) => {
+    if (i % 2 === 1) {
+      const code = document.createElement('code');
+      code.textContent = part;
+      parent.append(code);
+    } else if (part !== '') {
+      parent.append(document.createTextNode(part));
+    }
+  });
+}
+
+function el<K extends keyof HTMLElementTagNameMap>(
+  tag: K,
+  className?: string,
+  text?: string,
+): HTMLElementTagNameMap[K] {
+  const node = document.createElement(tag);
+  if (className !== undefined) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function readDone(): Set<string> {
+  try {
+    const parsed: unknown = JSON.parse(load(DONE_KEY) ?? '[]');
+    if (Array.isArray(parsed)) {
+      const ids = LESSONS.map((l) => l.id);
+      return new Set(parsed.filter((x): x is string => typeof x === 'string' && ids.includes(x)));
+    }
+  } catch {
+    // Unreadable saved progress: start fresh.
+  }
+  return new Set();
+}
+
+function setupLessons(): void {
+  const count = byId('lesson-count');
+  const steps = byId('lesson-steps');
+  const title = byId('lesson-title');
+  const content = byId('lesson-content');
+  const feedback = byId('lesson-feedback');
+  const actions = byId('lesson-actions');
+  const editor = textarea('editor');
+  const stdin = textarea('stdin');
+  if (!count || !steps || !title || !content || !feedback || !actions || !editor || !stdin) return;
+
+  const done = readDone();
+  let index = 0;
+  let failures = 0;
+  let hintOpen = false;
+  let finished = false;
+
+  const first = LESSONS[0];
+  if (first === undefined) return;
+  const lessonAt = (i: number): Lesson => LESSONS[i] ?? first;
+  const text = (t: Text): string => t[lang];
+
+  // A link like /lessons/#4 opens lesson 4; otherwise start at the first lesson not done yet.
+  const fromHash = Number.parseInt(location.hash.replace('#', ''), 10);
+  if (Number.isInteger(fromHash) && fromHash >= 1 && fromHash <= LESSONS.length) {
+    index = fromHash - 1;
+  } else {
+    const firstOpen = LESSONS.findIndex((l) => !done.has(l.id));
+    index = firstOpen === -1 ? 0 : firstOpen;
+  }
+
+  const cheer = (reaction: 'delighted' | 'wink' | 'surprised'): void => {
+    document.dispatchEvent(new CustomEvent('asomiya:mascot', { detail: reaction }));
+  };
+
+  const setEditor = (source: string): void => {
+    editor.value = source;
+    // playground.ts listens for this to redraw the line numbers.
+    editor.dispatchEvent(new Event('input', { bubbles: true }));
+  };
+
+  const say = (message: string, kind: 'idle' | 'ok' | 'wrong' | 'error'): void => {
+    feedback.className = `lesson-feedback is-${kind}`;
+    feedback.textContent = '';
+    if (message === '') return;
+    const icon = el(
+      'span',
+      'lesson-feedback-icon',
+      kind === 'ok' ? '✓' : kind === 'idle' ? '▶' : '!',
+    );
+    icon.setAttribute('aria-hidden', 'true');
+    feedback.append(icon, el('span', undefined, message));
+  };
+
+  const goTo = (i: number): void => {
+    index = Math.max(0, Math.min(LESSONS.length - 1, i));
+    failures = 0;
+    hintOpen = false;
+    finished = false;
+    const lesson = lessonAt(index);
+    setEditor(lesson.starter);
+    stdin.value = lesson.stdin ?? '';
+    byId('clear')?.click();
+    history.replaceState(null, '', `#${index + 1}`);
+    render();
+    say(ui.runPrompt, 'idle');
+  };
+
+  const renderSteps = (): void => {
+    steps.replaceChildren(
+      ...LESSONS.map((lesson, i) => {
+        const item = el('li');
+        const button = el('button', 'lesson-step', String(i + 1));
+        button.type = 'button';
+        button.title = text(lesson.title);
+        button.setAttribute('aria-label', `${i + 1}. ${text(lesson.title)}`);
+        if (i === index) button.setAttribute('aria-current', 'step');
+        if (done.has(lesson.id)) button.classList.add('is-done');
+        button.addEventListener('click', () => {
+          goTo(i);
+        });
+        item.append(button);
+        return item;
+      }),
+    );
+  };
+
+  const renderActions = (): void => {
+    const lesson = lessonAt(index);
+    const row = el('div', 'lesson-buttons');
+    const button = (label: string, onClick: () => void, className = 'btn btn-secondary btn-sm') => {
+      const b = el('button', className, label);
+      b.type = 'button';
+      b.addEventListener('click', onClick);
+      return b;
+    };
+    row.append(
+      button(hintOpen ? ui.hideHint : ui.hintButton, () => {
+        hintOpen = !hintOpen;
+        render();
+      }),
+    );
+    if (failures >= ANSWER_AFTER) {
+      row.append(
+        button(ui.answerButton, () => {
+          setEditor(lesson.solution);
+          say(ui.runPrompt, 'idle');
+        }),
+      );
+    }
+    row.append(
+      button(
+        ui.resetButton,
+        () => {
+          goTo(index);
+        },
+        'btn btn-ghost btn-sm',
+      ),
+    );
+    const nav = el('div', 'lesson-nav');
+    const previous = button(
+      ui.previous,
+      () => {
+        goTo(index - 1);
+      },
+      'btn btn-ghost btn-sm',
+    );
+    previous.disabled = index === 0;
+    const next = button(
+      ui.next,
+      () => {
+        goTo(index + 1);
+      },
+      done.has(lesson.id) ? 'btn btn-primary btn-sm' : 'btn btn-secondary btn-sm',
+    );
+    next.disabled = index === LESSONS.length - 1;
+    nav.append(previous, next);
+    actions.replaceChildren(row, nav);
+  };
+
+  const renderContent = (): void => {
+    const lesson = lessonAt(index);
+    const nodes: HTMLElement[] = [];
+
+    const idea = el('section', 'lesson-section');
+    idea.append(el('h2', 'lesson-label', ui.learnLabel));
+    const ideaText = el('p');
+    richText(ideaText, text(lesson.learn));
+    idea.append(ideaText);
+    if (index === 0) {
+      const note = el('p', 'lesson-note');
+      richText(note, ui.keywordsNote);
+      idea.append(note);
+    }
+    nodes.push(idea);
+
+    const task = el('section', 'lesson-section lesson-task');
+    task.append(el('h2', 'lesson-label', ui.taskLabel));
+    const taskText = el('p');
+    richText(taskText, text(lesson.task));
+    task.append(taskText);
+    task.append(el('p', 'lesson-expect-label', ui.expectLabel));
+    task.append(el('pre', 'lesson-expect', toAssameseDigits(lesson.expect)));
+    nodes.push(task);
+
+    if (hintOpen) {
+      const hint = el('section', 'lesson-section lesson-hint');
+      const hintText = el('p');
+      richText(hintText, text(lesson.hint));
+      hint.append(hintText);
+      nodes.push(hint);
+    }
+
+    if (finished) {
+      const card = el('section', 'lesson-finished');
+      card.append(el('h2', undefined, ui.finishedTitle), el('p', undefined, ui.finishedText));
+      const links = el('p', 'lesson-finished-links');
+      const playground = el('a', 'btn btn-primary btn-sm', ui.finishedPlayground);
+      playground.href = '../playground/';
+      const guide = el('a', 'btn btn-secondary btn-sm', ui.finishedLearn);
+      guide.href = '../learn/';
+      const again = el('button', 'btn btn-ghost btn-sm', ui.finishedRestart);
+      again.type = 'button';
+      again.addEventListener('click', () => {
+        goTo(0);
+      });
+      links.append(playground, guide, again);
+      card.append(links);
+      nodes.push(card);
+    }
+
+    content.replaceChildren(...nodes);
+  };
+
+  const render = (): void => {
+    const lesson = lessonAt(index);
+    count.textContent = `${ui.lesson(index + 1, LESSONS.length)}  ·  ${ui.progress(done.size, LESSONS.length)}`;
+    title.textContent = text(lesson.title);
+    renderSteps();
+    renderContent();
+    renderActions();
+  };
+
+  // ── after every run: is it right? ───────────────────────────────────
+  document.addEventListener('asomiya:run-finished', (event) => {
+    const detail = (event as CustomEvent<{ source: string; output: string; error: string | null }>)
+      .detail;
+    const lesson = lessonAt(index);
+    const verdict = check(lesson, detail.source, detail.output, detail.error);
+    if (verdict.kind === 'ok') {
+      done.add(lesson.id);
+      save(DONE_KEY, JSON.stringify([...done]));
+      const last = index === LESSONS.length - 1 || done.size === LESSONS.length;
+      finished = done.size === LESSONS.length && index === LESSONS.length - 1;
+      render();
+      say(last && finished ? ui.okLast : ui.ok, 'ok');
+      cheer('delighted');
+      return;
+    }
+    failures += 1;
+    if (verdict.kind === 'error') {
+      render();
+      say(ui.hasError, 'error');
+      cheer('surprised');
+    } else if (verdict.kind === 'wrong') {
+      render();
+      say(verdict.got === '' ? ui.printedNothing : ui.wrongOutput(verdict.got), 'wrong');
+      cheer('wink');
+    } else {
+      render();
+      say(ui.needsWord(verdict.words.join(' / ')), 'wrong');
+      cheer('wink');
+    }
+  });
+
+  goTo(index);
+}
+
+setupLessons();

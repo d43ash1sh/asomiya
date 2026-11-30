@@ -9,6 +9,7 @@ export default defineConfig({
     theme: 'website/src/client/theme.ts',
     site: 'website/src/client/site.ts',
     playground: 'website/src/client/playground.ts',
+    lessons: 'website/src/client/lessons.ts',
     worker: 'website/src/client/worker.ts',
   },
   format: ['iife'],

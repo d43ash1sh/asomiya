@@ -122,17 +122,32 @@ function setupMascot(): void {
 
   // ── boop: a blink, then a heart, sparkle or grin; four quick boops make it dizzy ──
   let timers: ReturnType<typeof setTimeout>[] = [];
+  const later = (ms: number, next: Reaction | null): void => {
+    timers.push(
+      setTimeout(() => {
+        react(next);
+      }, ms),
+    );
+  };
+
+  // Other scripts can ask for a reaction (the lessons page cheers when an answer is right).
+  document.addEventListener('asomiya:mascot', (event) => {
+    const asked: unknown = (event as CustomEvent<unknown>).detail;
+    const reaction = REACTIONS.find((r) => r === asked);
+    if (reaction === undefined) return;
+    for (const timer of timers) clearTimeout(timer);
+    timers = [];
+    react(reaction);
+    later(1400, null);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      body.animate(SQUASH, { duration: SQUASH_MS, easing: 'linear' });
+    }
+  });
+
   const boops = { count: 0, at: 0 };
   root.addEventListener('click', () => {
     for (const timer of timers) clearTimeout(timer);
     timers = [];
-    const later = (ms: number, next: Reaction | null): void => {
-      timers.push(
-        setTimeout(() => {
-          react(next);
-        }, ms),
-      );
-    };
 
     const now = Date.now();
     boops.count = now - boops.at < DIZZY_WINDOW ? boops.count + 1 : 1;

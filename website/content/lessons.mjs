@@ -35,7 +35,7 @@ function body(lang) {
 export const LESSONS_PAGE = {
   id: 'lessons',
   path: 'lessons/',
-  section: 'learn',
+  section: 'lessons',
   layout: 'playground',
   scripts: ['lessons'],
   title: { en: 'Interactive lessons', as: 'ইণ্টাৰেক্টিভ পাঠ' },

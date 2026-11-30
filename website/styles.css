@@ -5496,3 +5496,28 @@ html[lang='as'] .lesson-title {
   background: var(--tea);
   color: #fff;
 }
+
+/* ── pointing visitors at the lessons ────────────────────────────── */
+
+/* A small "New" tag beside the Lessons link in the top menu. */
+.nav-new {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font: 600 0.68rem / 1.5 var(--font);
+  vertical-align: 1px;
+}
+
+.ds-lesson-task {
+  margin: 0;
+  padding: 14px 18px 4px;
+  color: var(--ink-2);
+  font-size: 0.92rem;
+}
+
+.ds-lessons .ds-actions {
+  margin: 24px 0 56px;
+}

@@ -65,6 +65,26 @@ const S = {
     sub: 'Asomiya is a small programming language with Assamese keywords, numbers and error messages. No Assamese keyboard? Type <code>dhora</code>, <code>kowa</code> and <code>jodi</code> instead.',
     docs: 'Read the docs',
     lessons: 'Start the lessons',
+    lx: {
+      title: 'Learn by doing, in 10 short lessons',
+      items: [
+        [
+          'Write code, press Run',
+          'Each lesson gives you one small task. The page runs your program and checks the answer.',
+        ],
+        ['Assamese or English letters', 'Type কোৱা or kowa: both work. Hints are one click away.'],
+        [
+          'Nothing to install',
+          'It runs in your browser, on a phone too. Your progress is saved on your device.',
+        ],
+      ],
+      window: 'Lesson 1 · Say hello',
+      task: 'Print the text নমস্কাৰ, অসম!',
+      out: 'OUTPUT',
+      check: 'CHECK',
+      ok: '✓ Correct! Well done.',
+      start: 'Start lesson 1',
+    },
     tryIt: 'Try it in your browser',
     ranIn: 'hello.asom · ran in the browser',
     noErrors: '0 errors',
@@ -203,6 +223,26 @@ const S = {
     sub: 'অসমীয়া এটা সৰু প্ৰগ্ৰামিং ভাষা, য’ত মূল শব্দ, সংখ্যা আৰু ভুলৰ বাৰ্তা সকলো অসমীয়াত। অসমীয়া কীব’ৰ্ড নাই? <code>dhora</code>, <code>kowa</code>, <code>jodi</code> লিখক।',
     docs: 'নথিপত্ৰ পঢ়ক',
     lessons: 'পাঠ আৰম্ভ কৰক',
+    lx: {
+      title: 'কৰি কৰি শিকক, ১০টা চুটি পাঠত',
+      items: [
+        [
+          "ক'ড লিখক, চলাওক টিপক",
+          'প্ৰতিটো পাঠত এটা সৰু কাম থাকে। পৃষ্ঠাটোৱে আপোনাৰ প্ৰগ্ৰাম চলাই উত্তৰ পৰীক্ষা কৰে।',
+        ],
+        ['অসমীয়া বা ইংৰাজী আখৰ', 'কোৱা বা kowa — দুয়োটাই চলে। আভাস এক ক্লিকতে।'],
+        [
+          'একো ইনষ্টল কৰিব নালাগে',
+          'ব্ৰাউজাৰতেই চলে, ফোনতো। আপোনাৰ অগ্ৰগতি আপোনাৰ ডিভাইচতে সংৰক্ষিত থাকে।',
+        ],
+      ],
+      window: 'পাঠ ১ · নমস্কাৰ কওঁ',
+      task: 'নমস্কাৰ, অসম! ছপা কৰক',
+      out: 'ফলাফল',
+      check: 'পৰীক্ষা',
+      ok: '✓ ঠিক আছে! বাহ।',
+      start: 'পাঠ ১ আৰম্ভ কৰক',
+    },
     tryIt: 'ব্ৰাউজাৰতে চলাই চাওক',
     ranIn: 'hello.asom · ব্ৰাউজাৰত চলিল',
     noErrors: '0 টা ভুল',
@@ -441,6 +481,20 @@ function body(lang) {
       `<li><b lang="as">${esc(k.word)}</b><span>${esc(k.roman)}</span><small>${esc(k.en)}</small></li>`,
   ).join('')}</ul>
   <a class="ds-words-link" href="${h.link('reference/keywords/')}">${lang === 'as' ? 'আটাইবোৰ মূল শব্দ চাওক' : `See all ${KEYWORD_GLOSSARY.length} keywords`}</a>
+</section>
+
+<section class="ds-feature ds-lessons" id="lessons" data-reveal>
+  <h2 class="ds-h2">${esc(s.lx.title)}</h2>
+  <div class="ds-split">
+    <ul class="ds-list">${s.lx.items
+      .map(([title, text]) => `<li><h3>${esc(title)}</h3><p>${esc(text)}</p></li>`)
+      .join('')}</ul>
+    <div class="ds-stage ds-stage-tea">${windowBox(
+      s.lx.window,
+      `<p class="ds-lesson-task">${esc(s.lx.task)}</p><pre class="ds-code"><code>${highlight('কোৱা("নমস্কাৰ, অসম!")')}</code></pre><div class="ds-out"><span>${esc(s.lx.out)}</span><pre>নমস্কাৰ, অসম!</pre></div><div class="ds-verify"><span>${esc(s.lx.check)}</span><b>${esc(s.lx.ok)}</b></div>`,
+    )}</div>
+  </div>
+  <p class="ds-actions"><a class="btn btn-primary" href="${h.link('lessons/')}">${esc(s.lx.start)}</a></p>
 </section>
 
 <section class="ds-showcase" data-reveal>

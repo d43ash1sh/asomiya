@@ -153,7 +153,7 @@ function footer(page, lang, sections) {
       <a class="brand" href="${rel(page.url, lang === 'as' ? 'as/' : '')}">${logo(34)}<span class="brand-name">asomiya</span></a>
       <p>${esc(t.footerTagline)}</p>
       <div class="socials">${socials}</div>
-      <a class="coffee-btn" href="${esc(SUPPORT.coffee)}" target="_blank" rel="noopener noreferrer">${icon('coffee')}<span>${esc(t.coffee)}</span></a>
+      <a class="support-card" href="${esc(SUPPORT.coffee)}" target="_blank" rel="noopener noreferrer"><span class="support-key" aria-hidden="true">${icon('coffee')}</span><span class="support-text"><strong>${esc(t.coffee)}</strong><span>${esc(t.coffeeNote)}</span></span></a>
     </div>
     ${sections
       .map((s) =>

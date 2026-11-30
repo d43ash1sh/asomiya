@@ -1825,96 +1825,119 @@ html[lang='as'] .page-hero h1 {
   text-decoration: none;
 }
 
-.coffee-btn,
-.btn.coffee-cta {
-  --coffee-ink: #2a1a05;
-  position: relative;
+/* Support card: a gold keycap (the অ key of the logo) holding a cup, then the label. */
+.support-card {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  margin-top: 16px;
-  padding: 10px 20px 10px 15px;
-  border: 1px solid #d9902a;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #ffd97a 0%, #f6b940 52%, #ea9a2c 100%);
-  color: var(--coffee-ink);
-  font-weight: 700;
-  font-size: 0.92rem;
-  letter-spacing: -0.01em;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.6),
-    0 8px 18px -8px rgb(234 154 44 / 0.75);
-  transition:
-    transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1),
-    box-shadow 0.2s ease,
-    filter 0.2s ease;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 9px 18px 9px 9px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgb(41 37 36 / 0.05);
+  transition: border-color 0.15s ease;
 }
 
-.coffee-btn:hover,
-.coffee-btn:focus-visible,
-.btn.coffee-cta:hover,
-.btn.coffee-cta:focus-visible {
-  transform: translateY(-2px);
-  filter: saturate(1.08);
-  color: var(--coffee-ink);
+.support-card:hover,
+.support-card:focus-visible {
+  border-color: var(--ink-4);
+  color: var(--ink);
   text-decoration: none;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.7),
-    0 12px 24px -8px rgb(234 154 44 / 0.9);
 }
 
-.coffee-btn:active,
-.btn.coffee-cta:active {
-  transform: translateY(0);
-}
-
-.coffee-btn svg,
-.btn.coffee-cta svg {
-  width: 22px;
-  height: 22px;
+/* Keycaps, drawn like the keys of the logo: a face and a darker lower edge. */
+.support-key,
+.jn-glyph {
+  --key-face: linear-gradient(180deg, var(--surface), var(--mist-2));
+  --key-edge: var(--line-2);
+  display: grid;
+  place-items: center;
   flex: none;
+  border: 1px solid var(--key-edge);
+  background: var(--key-face);
+  color: var(--ink);
+  box-shadow:
+    inset 0 -3px 0 var(--key-edge),
+    0 1px 2px rgb(41 37 36 / 0.08);
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
 }
 
-/* Inside a button row the row's own gap does the spacing. */
-.btn.coffee-cta {
-  margin-top: 0;
+/* The gold key, as on the logo. */
+.support-key,
+.jn-roles li:first-child .jn-glyph {
+  --key-face: linear-gradient(180deg, #f7d47a, var(--logo));
+  --key-edge: #d4a032;
+  color: #292524;
 }
 
-/* The steam over the cup drifts up while the button is hovered or focused. */
-.coffee-btn .steam,
-.coffee-cta .steam {
-  transform-box: fill-box;
-  transform-origin: center bottom;
-  opacity: 0.85;
+.support-key {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .coffee-btn:hover .steam,
-  .coffee-btn:focus-visible .steam,
-  .coffee-cta:hover .steam,
-  .coffee-cta:focus-visible .steam {
-    animation: coffee-steam 1.4s ease-in-out infinite;
-  }
-
-  .coffee-btn:hover .steam-b,
-  .coffee-btn:focus-visible .steam-b,
-  .coffee-cta:hover .steam-b,
-  .coffee-cta:focus-visible .steam-b {
-    animation-delay: 0.45s;
-  }
+.support-key svg {
+  width: 21px;
+  height: 21px;
 }
 
-@keyframes coffee-steam {
-  0% {
-    transform: translateY(2px) scaleY(0.85);
-    opacity: 0;
-  }
-  40% {
-    opacity: 0.9;
-  }
-  100% {
-    transform: translateY(-3px) scaleY(1.1);
-    opacity: 0;
+/* Pointing at a key presses it. */
+.support-card:hover .support-key,
+.support-card:focus-visible .support-key,
+.jn-roles a:hover .jn-glyph,
+.jn-roles a:focus-visible .jn-glyph {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 -1px 0 var(--key-edge),
+    0 0 0 transparent;
+}
+
+.support-text {
+  display: grid;
+  gap: 2px;
+  line-height: 1.25;
+}
+
+.support-text strong {
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.support-text span {
+  color: var(--ink-3);
+  font-size: 0.8rem;
+}
+
+.support-card-lg {
+  gap: 16px;
+  margin-top: 8px;
+  padding: 12px 24px 12px 12px;
+  border-radius: 14px;
+}
+
+.support-card-lg .support-key {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+}
+
+.support-card-lg .support-key svg {
+  width: 27px;
+  height: 27px;
+}
+
+.support-card-lg .support-text strong {
+  font-size: 1.02rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .support-key,
+  .jn-glyph {
+    transition: none;
   }
 }
 
@@ -2138,31 +2161,15 @@ html[lang='as'] .jn-final h2 {
 }
 
 .jn-glyph {
-  display: grid;
-  place-items: center;
-  width: 54px;
-  height: 54px;
+  width: 56px;
+  height: 56px;
   margin-bottom: 18px;
-  border-radius: 14px;
-  background: linear-gradient(145deg, #1c2622, var(--logo-ink, #0d1210));
-  color: #f2c14e;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1);
-  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+  border-radius: 13px;
 }
 
 .jn-glyph svg {
-  width: 28px;
-  height: 28px;
-}
-
-.jn-roles a:hover .jn-glyph,
-.jn-roles a:focus-visible .jn-glyph {
-  transform: rotate(-6deg) scale(1.06);
-}
-
-.jn-roles li:first-child .jn-glyph {
-  background: linear-gradient(145deg, #ffd97a, #f2b53f);
-  color: #0d1210;
+  width: 27px;
+  height: 27px;
 }
 
 .jn-role {

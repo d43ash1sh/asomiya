@@ -22,6 +22,7 @@ const S = {
     supportText:
       'Asomiya is free and always will be. If it helped you or your students, a coffee pays for the domain and hosting, and for the time to write lessons and tools for learners.',
     coffee: 'Buy me a coffee',
+    coffeeNote: 'Opens buymeacoffee.com in a new tab',
     contributeText:
       'Asomiya is open source and gets better with every voice. You don’t need to be an expert to help:',
     ways: [
@@ -55,6 +56,7 @@ const S = {
     supportText:
       'অসমীয়া বিনামূলীয়া, আৰু সদায় থাকিব। ই যদি আপোনাক বা আপোনাৰ ছাত্ৰ-ছাত্ৰীক সহায় কৰিছে, একাপ কফিয়ে ডমেইন আৰু হ’ষ্টিঙৰ খৰচ, আৰু শিকাৰুৰ বাবে পাঠ আৰু সঁজুলি লিখাৰ সময় যোগায়।',
     coffee: 'একাপ কফি খুৱাওক',
+    coffeeNote: 'নতুন টেবত buymeacoffee.com খোল খাব',
     contributeText:
       'অসমীয়া মুক্ত উৎসৰ, আৰু প্ৰতিজনৰ মতামতে ইয়াক উন্নত কৰে। সহায় কৰিবলৈ বিশেষজ্ঞ হ’ব নালাগে:',
     ways: [
@@ -110,15 +112,13 @@ function body(lang) {
   <div class="hero-cta">
     <a class="btn btn-primary" href="${SITE.repo}/issues" target="_blank" rel="noopener noreferrer">${icon('github')}${s.open}</a>
     <a class="btn btn-secondary" href="${SITE.repo}/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">${s.guide}</a>
-    <a class="btn btn-ghost" href="${h.link('join/')}">${lang === 'en' ? 'Test, hack or build with us' : 'আমাৰ সৈতে পৰীক্ষা, হেক বা নিৰ্মাণ কৰক'}</a>
+    <a class="btn btn-secondary" href="${h.link('join/')}">${lang === 'en' ? 'Test, hack or build with us' : 'আমাৰ সৈতে পৰীক্ষা, হেক বা নিৰ্মাণ কৰক'}</a>
   </div>
 </section>
 <section class="section narrow">
   <h2 id="support">${s.support}</h2>
   <p>${s.supportText}</p>
-  <div class="hero-cta">
-    <a class="btn btn-primary coffee-cta" href="${esc(SUPPORT.coffee)}" target="_blank" rel="noopener noreferrer">${icon('coffee')}${s.coffee}</a>
-  </div>
+  <a class="support-card support-card-lg" href="${esc(SUPPORT.coffee)}" target="_blank" rel="noopener noreferrer"><span class="support-key" aria-hidden="true">${icon('coffee')}</span><span class="support-text"><strong>${s.coffee}</strong><span>${s.coffeeNote}</span></span></a>
 </section>
 <section class="section narrow">
   <h2 id="thanks">${s.thanks}</h2>

@@ -530,6 +530,66 @@ def min_num(*args):
     ['kind', 'fail'],
   ),
 
+  split_text: h(
+    `
+def split_text(value, sep):
+    """বিভাজন: splits text on grapheme-cluster boundaries."""
+    if kind(value) != "string" or kind(sep) != "string":
+        fail("R014", "split needs two text values")
+    clusters = [unicodedata.normalize("NFC", g) for g in graphemes(value)]
+    sep_clusters = [unicodedata.normalize("NFC", g) for g in graphemes(sep)]
+    if not sep_clusters:
+        return clusters
+    out = []
+    start = 0
+    i = 0
+    n = len(sep_clusters)
+    while i <= len(clusters) - n:
+        if clusters[i:i + n] == sep_clusters:
+            out.append(unicodedata.normalize("NFC", "".join(clusters[start:i])))
+            i += n
+            start = i
+        else:
+            i += 1
+    out.append(unicodedata.normalize("NFC", "".join(clusters[start:])))
+    return out`,
+    ['kind', 'fail', 'graphemes'],
+    ['unicodedata'],
+  ),
+
+  join_text: h(
+    `
+def join_text(items, sep):
+    """যোৰা: joins a list of text values with a separator."""
+    if kind(items) != "list" or kind(sep) != "string":
+        fail("R014", "join needs a list and a text separator")
+    for item in items:
+        if kind(item) != "string":
+            fail("R014", f"join needs a list of text, got {kind(item)}")
+    return unicodedata.normalize("NFC", sep.join(items))`,
+    ['kind', 'fail'],
+    ['unicodedata'],
+  ),
+
+  contains_text: h(
+    `
+def contains_text(value, sub):
+    """আছে: checks whether text contains sub on grapheme-cluster boundaries."""
+    if kind(value) != "string" or kind(sub) != "string":
+        fail("R014", "contains needs two text values")
+    clusters = [unicodedata.normalize("NFC", g) for g in graphemes(value)]
+    sub_clusters = [unicodedata.normalize("NFC", g) for g in graphemes(sub)]
+    if not sub_clusters:
+        return True
+    n = len(sub_clusters)
+    for i in range(len(clusters) - n + 1):
+        if clusters[i:i + n] == sub_clusters:
+            return True
+    return False`,
+    ['kind', 'fail', 'graphemes'],
+    ['unicodedata'],
+  ),
+
   append: h(
     `
 def append(items, value):

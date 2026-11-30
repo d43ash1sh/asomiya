@@ -77,6 +77,9 @@ const BUILTIN_RESULT: Readonly<Record<BuiltinKey, bigint>> = {
   round: NUM,
   max: NUM,
   min: NUM,
+  split: LIST,
+  join: STR,
+  contains: BOOL,
   append: NULL,
   input: STR | NULL,
 };
@@ -91,6 +94,9 @@ const BUILTIN_HELPER: Readonly<Record<BuiltinKey, string>> = {
   round: 'round_num',
   max: 'max_num',
   min: 'min_num',
+  split: 'split_text',
+  join: 'join_text',
+  contains: 'contains_text',
   append: 'append',
   input: 'ask',
 };

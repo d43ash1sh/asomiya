@@ -109,6 +109,13 @@ export class Interpreter {
     this.hostWrite(text);
   }
 
+  /** The per-run counters; a method, so the type checker doesn't treat `lastCallSpan` as fixed. */
+  private resetRunState(): void {
+    this.steps = 0;
+    this.callDepth = 0;
+    this.lastCallSpan = null;
+  }
+
   /**
    * Runs a program in the global scope (state persists between calls, as in a REPL).
    * Returns the value of the last top-level expression statement, if any.
@@ -117,8 +124,7 @@ export class Interpreter {
     // In `auto` mode, a Roman-script program switches to 0-9 (and stays there, e.g. in a REPL).
     if (program.roman) this.roman = true;
     if (this.digitSetting === 'auto' && program.roman) this.digits = 'ascii';
-    this.steps = 0;
-    this.callDepth = 0;
+    this.resetRunState();
     let last: Value | undefined;
     try {
       for (const statement of program.body) {
@@ -526,12 +532,14 @@ export class Interpreter {
     });
 
     this.callDepth++;
+    const previousCallSpan = this.lastCallSpan;
     this.lastCallSpan = expression.span;
     try {
       const completion = this.executeBlock(callee.body.body, scope);
       return completion.type === 'return' ? completion.value : NULL;
     } finally {
       this.callDepth--;
+      this.lastCallSpan = previousCallSpan;
     }
   }
 }

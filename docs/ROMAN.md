@@ -80,6 +80,9 @@ Built-in names are case-sensitive, like other names.
 | `আসন্ন`    | `axonno`, `asonno`, `asanna`                       | round          |
 | `সৰ্বোচ্চ`  | `xorbosso`, `sorbosso`, `xorbochcho`, `sorbochcho` | maximum        |
 | `সৰ্বনিম্ন` | `xorbonimno`, `sorbonimno`, `sarbanimna`           | minimum        |
+| `বিভাজন`  | `bibhajon`, `bibhajan`                             | split text     |
+| `যোৰা`    | `jura`, `jora`, `zura`, `zora`                     | join texts     |
+| `আছে`     | `ase`, `aase`, `ache`                              | contains       |
 | `সংযোজন`  | `xonjojon`, `sonjojon`, `sanjojan`                 | append         |
 | `সোধা`    | `xudha`, `sudha`, `xodha`, `sodha`                 | read a line    |
 

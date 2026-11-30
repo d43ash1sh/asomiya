@@ -198,7 +198,7 @@ function html(nonce: string): string {
     ask(false); setStatus('running');
   });
   input.addEventListener('keydown', (e) => {
-    if (e.key === 'd' && e.ctrlKey) { e.preventDefault(); add('\\n'); vscode.postMessage({ type: 'eof' }); ask(false); }
+    if (e.key === 'd' && e.ctrlKey) { e.preventDefault(); add('\\n'); vscode.postMessage({ type: 'eof' }); ask(false); setStatus('running'); }
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'c' && e.ctrlKey && !stop.hidden) { e.preventDefault(); vscode.postMessage({ type: 'stop' }); }

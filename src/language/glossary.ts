@@ -209,6 +209,9 @@ export const BUILTIN_NAMES = {
   round: 'আসন্ন',
   max: 'সৰ্বোচ্চ',
   min: 'সৰ্বনিম্ন',
+  split: 'বিভাজন',
+  join: 'যোৰা',
+  contains: 'আছে',
   append: 'সংযোজন',
   input: 'সোধা',
 } as const;
@@ -226,6 +229,9 @@ export const BUILTIN_ROMAN: Readonly<Record<BuiltinKey, readonly string[]>> = {
   round: ['axonno', 'asonno', 'asanna'],
   max: ['xorbosso', 'sorbosso', 'xorbochcho', 'sorbochcho'],
   min: ['xorbonimno', 'sorbonimno', 'sarbanimna'],
+  split: ['bibhajon', 'bibhajan'],
+  join: ['jura', 'jora', 'zura', 'zora'],
+  contains: ['ase', 'aase', 'ache'],
   append: ['xonjojon', 'sonjojon', 'sanjojan'],
   input: ['xudha', 'sudha', 'xodha', 'sodha'],
 };

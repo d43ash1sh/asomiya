@@ -109,3 +109,17 @@ describe('B5 — lone carriage returns are line breaks', () => {
     expect(run('// মন্তব্য\rকোৱা(১)')).toBe('১\n');
   });
 });
+
+describe('stale call span — a host error at top level does not blame an earlier finished call', () => {
+  // Two equal lists nested 15000 deep: comparing them overflows the host stack (R018) at top level.
+  const deepCompare =
+    'ধৰা ক = []\nধৰা খ = []\nধৰা i = ০\nযেতিয়ালৈকে (i < ১৫০০০) { ক = [ক]; খ = [খ]; i = i + ১ }\nকোৱা(ক == খ)';
+
+  it('points at the program, not at a function call that already returned', () => {
+    const { diagnostic } = fail('ফাংচন ফ() { ঘূৰাইদিয়া ১ }\nফ()\n' + deepCompare, {
+      maxSteps: Infinity,
+    });
+    expect(diagnostic.code).toBe('R018');
+    expect(diagnostic.span.start.line).toBe(1);
+  });
+});

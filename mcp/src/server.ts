@@ -6,7 +6,12 @@ import {
   registerAppResource,
   registerAppTool,
 } from '@modelcontextprotocol/ext-apps/server';
-import { completable, McpServer, ResourceTemplate } from '@modelcontextprotocol/server';
+import {
+  completable,
+  McpServer,
+  ResourceNotFoundError,
+  ResourceTemplate,
+} from '@modelcontextprotocol/server';
 import * as z from 'zod';
 import { LANGUAGE } from '../../src/language/config';
 import PLAYGROUND_VIEW from '../.view/playground.html';
@@ -356,11 +361,7 @@ export function createServer(): McpServer {
     },
     (uri, { name }) => {
       const example = EXAMPLES.find((e) => e.name === name);
-      if (example === undefined) {
-        throw new Error(
-          `No example named "${String(name)}". Examples: ${EXAMPLES.map((e) => e.name).join(', ')}.`,
-        );
-      }
+      if (example === undefined) throw new ResourceNotFoundError(uri.href);
       return { contents: [{ uri: uri.href, mimeType: 'text/plain', text: example.source }] };
     },
   );

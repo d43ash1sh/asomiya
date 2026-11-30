@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.1
+
+- Fixes: errors no longer reappear for a file closed just after an edit, the Python preview cleans up
+  after itself, and the panel goes back to "running" after Ctrl+D (#32). Runs on Asomiya 0.5.1.
+
 ## 0.4.0
 
 - Colours, hover help and completions for the new for-each loop `প্ৰতিটো … মাজত` /

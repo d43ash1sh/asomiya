@@ -1,5 +1,10 @@
 # Changelog — asomiya-mcp
 
+## [0.1.1] — 2026-11-30
+
+- An unknown example now returns "resource not found" (`-32602`) instead of an internal error, and the
+  in-chat playground keeps the `digits` and `lang` the assistant asked for (#31).
+
 ## [0.1.0] — 2026-11-26
 
 First release, with Asomiya 0.5.0.

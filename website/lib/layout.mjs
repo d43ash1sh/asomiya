@@ -251,6 +251,10 @@ export function renderPage({
   if (layout === 'playground') {
     scripts.push(`<script src="${asset(page, 'assets/playground.js')}" defer></script>`);
   }
+  // Pages with a script of their own after the playground's (the lessons page).
+  for (const name of page.scripts ?? []) {
+    scripts.push(`<script src="${asset(page, `assets/${name}.js`)}" defer></script>`);
+  }
   return `<!doctype html>
 <html lang="${lang}" data-script="${scriptDefault}">
   <head>

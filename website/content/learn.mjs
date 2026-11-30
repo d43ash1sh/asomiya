@@ -15,6 +15,7 @@ const quickStart = {
   },
   body: {
     en: (h) => `
+${h.note('tip', `<p><strong>Prefer to learn by doing?</strong> <a href="${h.link('lessons/')}">Start the interactive lessons</a>: 10 short lessons where you write code and the page checks your answer.</p>`)}
 ${h.note('tip', `<p>Every example on this site has two tabs: <strong>অসমীয়া</strong> (Assamese script) and <strong>English letters</strong>. They are the same program. Pick one and the whole site follows your choice.</p>`)}
 ${h.h2('you-will-learn', 'You will learn')}
 <ul>
@@ -43,6 +44,7 @@ ${h.example('ফাংচন বৰ্গ(ন) {\n    ঘূৰাইদিয�
 ${h.h2('next-steps', 'Next steps')}
 <p>You now know the core of Asomiya. Continue with <a href="${h.link('learn/installation/')}">Installation</a> to run programs on your computer, or jump straight into the <a href="${h.playground}">playground</a>.</p>`,
     as: (h) => `
+${h.note('tip', `<p><strong>কৰি কৰি শিকিব বিচাৰে নেকি?</strong> <a href="${h.link('lessons/')}">ইণ্টাৰেক্টিভ পাঠবোৰ আৰম্ভ কৰক</a>: ১০টা চুটি পাঠ, য'ত আপুনি ক'ড লিখে আৰু পৃষ্ঠাটোৱে উত্তৰ পৰীক্ষা কৰে।</p>`)}
 ${h.note('tip', `<p>এই ছাইটৰ প্ৰতিটো উদাহৰণৰ দুটা টেব আছে: <strong>অসমীয়া</strong> আৰু <strong>ইংৰাজী আখৰ</strong>। দুয়োটা একেটা প্ৰগ্ৰাম। এটা বাছি লওক, গোটেই ছাইটটোৱে সেইটোকে মানিব।</p>`)}
 ${h.h2('you-will-learn', 'আপুনি শিকিব')}
 <ul>

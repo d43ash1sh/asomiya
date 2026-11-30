@@ -5,6 +5,7 @@ import { COMMUNITY } from '../content/community.mjs';
 import { EXTENSION_PAGE } from '../content/extension.mjs';
 import { HOME } from '../content/home.mjs';
 import { JOIN } from '../content/join.mjs';
+import { LESSONS_PAGE } from '../content/lessons.mjs';
 import { LEARN } from '../content/learn.mjs';
 import { NOT_FOUND } from '../content/not-found.mjs';
 import { PLAYGROUND } from '../content/playground.mjs';
@@ -28,9 +29,16 @@ export const SECTIONS = [LEARN, REFERENCE].map((section) => ({
 }));
 for (const s of SECTIONS) s.pages = s.groups.flatMap((g) => g.pages);
 
-export const SINGLE = [HOME, PLAYGROUND, COMMUNITY, JOIN, EXTENSION_PAGE, AI_PAGE, NOT_FOUND].map(
-  prepare,
-);
+export const SINGLE = [
+  HOME,
+  PLAYGROUND,
+  LESSONS_PAGE,
+  COMMUNITY,
+  JOIN,
+  EXTENSION_PAGE,
+  AI_PAGE,
+  NOT_FOUND,
+].map(prepare);
 
 /** Every page that gets built and listed in the sitemap, with its section (if any). */
 export function allPages() {

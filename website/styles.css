@@ -5200,3 +5200,299 @@ a.ds-tile:hover {
     margin-left: -10px;
   }
 }
+
+/* ── interactive lessons (website/content/lessons.mjs) ─────────────── */
+
+/* A lesson column beside the playground's own editor and output. */
+.lessons-layout {
+  display: grid;
+  grid-template-columns: minmax(300px, 390px) minmax(0, 1fr);
+  height: 100%;
+}
+
+.lesson {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  border-right: 1px solid var(--line);
+  background: var(--cotton);
+}
+
+.lesson-head {
+  padding: 16px 20px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.lesson-count {
+  margin: 0 0 10px;
+  color: var(--ink-3);
+  font-size: 0.86rem;
+}
+
+.lesson-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lesson-step {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font: 600 0.82rem var(--font);
+  cursor: pointer;
+}
+
+.lesson-step:hover {
+  border-color: var(--ink-3);
+}
+
+.lesson-step.is-done {
+  border-color: var(--tea);
+  background: var(--tea-soft);
+  color: var(--tea);
+}
+
+.lesson-step[aria-current='step'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.lesson-body {
+  display: grid;
+  gap: 14px;
+  padding: 18px 20px 28px;
+}
+
+.lesson-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lesson-title {
+  margin: 0;
+  font: 700 1.5rem / 1.25 var(--display);
+  letter-spacing: -0.02em;
+}
+
+html[lang='as'] .lesson-title {
+  font-family: var(--font-as);
+  letter-spacing: 0;
+}
+
+/* The mascot sits beside the title and reacts to each answer. */
+.lesson .page-mascot {
+  width: 68px;
+  height: 68px;
+  margin: -6px -6px -6px 0;
+}
+
+.lesson-content {
+  display: grid;
+  gap: 14px;
+}
+
+.lesson-section p {
+  margin: 0;
+  color: var(--ink-2);
+  line-height: 1.65;
+}
+
+.lesson-section code,
+.lesson-note code {
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--mist-2);
+  color: var(--ink);
+  font: 0.92em var(--mono);
+}
+
+.lesson-label {
+  margin: 0 0 4px;
+  color: var(--ink-3);
+  font: 600 0.84rem var(--font);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.lesson-note {
+  margin: 8px 0 0;
+  color: var(--ink-3);
+  font-size: 0.88rem;
+}
+
+.lesson-task {
+  padding: 14px 16px;
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.lesson-task p {
+  color: var(--ink);
+}
+
+.lesson-task .lesson-expect-label {
+  margin: 12px 0 4px;
+  color: var(--ink-3);
+  font-size: 0.84rem;
+}
+
+.lesson-expect {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--code-bg);
+  border: 1px solid var(--code-line);
+  color: var(--code-ink);
+  font: 0.9rem / 1.5 var(--mono);
+  white-space: pre-wrap;
+}
+
+.lesson-hint {
+  padding: 10px 14px;
+  border-left: 3px solid var(--gold);
+  background: var(--gold-soft);
+  border-radius: 0 8px 8px 0;
+}
+
+.lesson-feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+.lesson-feedback:empty {
+  display: none;
+}
+
+.lesson-feedback-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--mist-2);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.lesson-feedback.is-ok {
+  border-color: var(--tea);
+  background: var(--tea-soft);
+  color: var(--ink);
+}
+
+.lesson-feedback.is-ok .lesson-feedback-icon {
+  background: var(--tea);
+  color: #fff;
+}
+
+.lesson-feedback.is-wrong {
+  border-color: var(--gold);
+  background: var(--gold-soft);
+  color: var(--ink);
+}
+
+.lesson-feedback.is-error {
+  border-color: var(--danger);
+  color: var(--ink);
+}
+
+.lesson-feedback.is-error .lesson-feedback-icon {
+  background: var(--danger);
+  color: #fff;
+}
+
+.lesson-actions {
+  display: grid;
+  gap: 10px;
+}
+
+.lesson-buttons,
+.lesson-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lesson-nav {
+  justify-content: space-between;
+}
+
+.lesson-nav button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.lesson-finished {
+  padding: 16px;
+  border: 1px solid var(--tea);
+  border-radius: 12px;
+  background: var(--tea-soft);
+}
+
+.lesson-finished h2 {
+  margin: 0 0 6px;
+  font-size: 1.1rem;
+}
+
+.lesson-finished p {
+  margin: 0 0 10px;
+  color: var(--ink-2);
+}
+
+.lesson-finished .lesson-finished-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+
+@media (max-width: 920px) {
+  .lessons-layout {
+    display: block;
+    height: auto;
+  }
+
+  .lesson {
+    overflow: visible;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+/* On the lessons page the lesson decides the code, so the playground's example menu and Share
+   (whose link would replace the lesson number in the address) are hidden. */
+.pg-lessons .pg-toolbar .select,
+.pg-lessons #share {
+  display: none;
+}
+
+/* A finished lesson that is also the current one keeps its green. */
+.lesson-step[aria-current='step'].is-done {
+  border-color: var(--tea);
+  background: var(--tea);
+  color: #fff;
+}

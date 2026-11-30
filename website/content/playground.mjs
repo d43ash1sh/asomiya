@@ -73,10 +73,11 @@ function chips(lang) {
     .join('');
 }
 
-function body(lang) {
+/** The editor, output and input panels. `lessons: true` is the lessons page (see lessons.mjs). */
+export function playgroundMarkup(lang, { lessons = false } = {}) {
   const s = S[lang];
-  return () => `
-<div class="pg">
+  return `
+<div class="pg${lessons ? ' pg-lessons' : ''}"${lessons ? ' data-lessons' : ''}>
   <noscript><p class="pg-noscript">${s.noscript}</p></noscript>
   <div class="pg-toolbar">
     <label class="select"><span class="visually-hidden">${s.examples}</span>
@@ -143,6 +144,8 @@ function body(lang) {
   <div id="keybar" class="pg-keybar" role="toolbar" aria-label="${s.keybar}" hidden></div>
 </div>`;
 }
+
+const body = (lang) => () => playgroundMarkup(lang);
 
 export const PLAYGROUND = {
   id: 'playground',

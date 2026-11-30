@@ -64,6 +64,7 @@ const S = {
     title: 'Programs that speak Assamese, from your very first line.',
     sub: 'Asomiya is a small programming language with Assamese keywords, numbers and error messages. No Assamese keyboard? Type <code>dhora</code>, <code>kowa</code> and <code>jodi</code> instead.',
     docs: 'Read the docs',
+    lessons: 'Start the lessons',
     tryIt: 'Try it in your browser',
     ranIn: 'hello.asom · ran in the browser',
     noErrors: '0 errors',
@@ -201,6 +202,7 @@ const S = {
     title: 'প্ৰথম শাৰীৰ পৰাই অসমীয়া কোৱা প্ৰগ্ৰাম।',
     sub: 'অসমীয়া এটা সৰু প্ৰগ্ৰামিং ভাষা, য’ত মূল শব্দ, সংখ্যা আৰু ভুলৰ বাৰ্তা সকলো অসমীয়াত। অসমীয়া কীব’ৰ্ড নাই? <code>dhora</code>, <code>kowa</code>, <code>jodi</code> লিখক।',
     docs: 'নথিপত্ৰ পঢ়ক',
+    lessons: 'পাঠ আৰম্ভ কৰক',
     tryIt: 'ব্ৰাউজাৰতে চলাই চাওক',
     ranIn: 'hello.asom · ব্ৰাউজাৰত চলিল',
     noErrors: '0 টা ভুল',
@@ -404,7 +406,7 @@ function body(lang) {
     <p class="ds-sub">${s.sub}</p>
     <p class="ds-actions">
       <a class="btn btn-primary" href="${h.playground}">${esc(s.tryIt)}</a>
-      <a class="btn btn-secondary" href="${h.link('learn/')}">${esc(s.docs)}</a>
+      <a class="btn btn-secondary" href="${h.link('lessons/')}">${esc(s.lessons)}</a>
     </p>
     ${copyCmd(h, 'npm install -g asomiya', 'ds-cmd-dark')}
   </div>

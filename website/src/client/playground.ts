@@ -14,6 +14,8 @@ import type { PythonRequest, PythonResponse, RunRequest, RunResponse } from './p
 import { load, save } from './storage';
 
 const SOURCE_KEY = 'asomiya-playground-source';
+/** The lessons page reuses this editor, but must never touch the visitor's saved playground program. */
+const LESSON_MODE = document.querySelector('[data-lessons]') !== null;
 const PYTHON_KEY = 'asomiya-playground-python';
 /** Wait this long after the last keystroke before translating again. */
 const PYTHON_DELAY_MS = 250;
@@ -343,6 +345,12 @@ function finish(result: RunResponse): void {
     result.error === null ? 'ok' : 'fail',
   );
   revealOutput();
+  // The lessons page listens for this to check the answer.
+  document.dispatchEvent(
+    new CustomEvent('asomiya:run-finished', {
+      detail: { source: editor.value, output: result.output, error: result.error },
+    }),
+  );
 }
 
 /** On a narrow screen the output is below the editor, so bring it into view after a run. */
@@ -397,7 +405,7 @@ function setSource(source: string): void {
 function edited(): void {
   renderGutter();
   syncExampleMenu();
-  save(SOURCE_KEY, editor.value);
+  if (!LESSON_MODE) save(SOURCE_KEY, editor.value);
   translateSoon();
   if (!keybar.hidden) labelKeybar();
 }
@@ -507,7 +515,8 @@ function init(): void {
   // A shared link is shown but never run automatically: the visitor presses Run.
   const shared = fromHash(location.hash);
   const saved = load(SOURCE_KEY);
-  if (shared !== null) setSource(shared);
+  if (LESSON_MODE) setSource('');
+  else if (shared !== null) setSource(shared);
   else if (saved !== null && saved.trim() !== '') setSource(saved);
   else loadExample(0);
   syncExampleMenu();

@@ -19,5 +19,5 @@ export const LANGUAGE: LanguageConfig = {
   nativeName: 'অসমীয়া',
   cliName: 'asomiya',
   fileExtension: '.asom',
-  version: '0.5.1',
+  version: '0.6.0',
 };

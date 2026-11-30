@@ -1,5 +1,10 @@
 # Changelog — asomiya-mcp
 
+## [0.2.0] — 2026-11-30
+
+- Runs on Asomiya 0.6.0: new built-ins for maths (`পৰমমান`, `আসন্ন`, `সৰ্বোচ্চ`, `সৰ্বনিম্ন`), text
+  (`বিভাজন`, `যোৰা`, `আছে`) and removing from a list (`আঁতৰোৱা`), in the tools, the guide and the examples.
+
 ## [0.1.1] — 2026-11-30
 
 - An unknown example now returns "resource not found" (`-32602`) instead of an internal error, and the

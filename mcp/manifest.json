@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "asomiya",
   "display_name": "Asomiya (অসমীয়া)",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Write, check and run programs in Asomiya, the programming language in Assamese.",
   "long_description": "Asomiya (অসমীয়া) is a programming language whose keywords are Assamese words, written in Assamese script or in English letters. This extension lets Claude write, check, run and explain Asomiya programs, look up keywords and error codes, show programs in Python, and teach lessons — with a playground right in the chat. Programs run in a sandbox: they can't touch your files, the network or the system.",
   "author": {

@@ -5,7 +5,6 @@ import { ANALYTICS, SITE, SOCIAL, SUPPORT } from '../site.config.mjs';
 import { UI } from '../content/ui.mjs';
 import { esc, rel } from './html.mjs';
 import { icon, logo } from './icons.mjs';
-import { footerMark } from './mascot.mjs';
 import { jsonLd, pageTitle } from './seo.mjs';
 
 /** Google's hosts for Analytics 4: the gtag script, and where it sends page views. */
@@ -179,7 +178,7 @@ function footer(page, lang, sections) {
     <p>${t.copyright(new Date().getFullYear())}${ga ? ` ${t.privacy}` : ''}</p>
     <p>${t.madeWith}</p>
   </div>
-  ${footerMark()}
+  <div class="foot-mark" aria-hidden="true" data-reveal><span>asomiya</span></div>
 </footer>`;
 }
 

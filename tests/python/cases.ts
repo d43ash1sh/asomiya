@@ -144,8 +144,7 @@ kowa(kowaa, doirghyo)`,
   c('text cannot change', `ধৰা s = "কখ"\ns[0] = "গ"`),
   c(
     'text order is by UTF-16 code units',
-    `কোৱা("😀" < "ｚ", "ｚ" < "😀", "a" < "b", "B" < "a", "ক" > "a", "" < "a", "ab" <= "ab", "😀" >= "
-")`,
+    `কোৱা("😀" < "ｚ", "ｚ" < "😀", "a" < "b", "B" < "a", "ক" > "a", "" < "a", "ab" <= "ab", "😀" >= " ")`,
   ),
   c('quotes and escapes in lists', `কোৱা(["a\\"b", "c\\\\d", "e\\nf", "\\t", "'x'"])`),
   c('escapes in text', `কোৱা("a\\"b", "c\\\\d", "e\\nf\\tg\\rh")`),

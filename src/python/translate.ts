@@ -83,6 +83,8 @@ const BUILTIN_RESULT: Readonly<Record<BuiltinKey, bigint>> = {
   append: NULL,
   remove: KINDS,
   input: STR | NULL,
+  bhaskarabda: LIST | NULL,
+  tarikh: STR_SAFE | NULL,
 };
 
 const BUILTIN_HELPER: Readonly<Record<BuiltinKey, string>> = {
@@ -101,6 +103,8 @@ const BUILTIN_HELPER: Readonly<Record<BuiltinKey, string>> = {
   append: 'append',
   remove: 'remove_at',
   input: 'ask',
+  bhaskarabda: 'bhaskarabda_date',
+  tarikh: 'tarikh_text',
 };
 
 // ── scopes and bindings ────────────────────────────────────────────────────

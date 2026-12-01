@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Assamese calendar & date built-ins**: `ভাস্কৰাব্দ` (`bhaskarabda`, converts today or a Gregorian
+  date `(year, month, day)` to `[year, month, day, weekday, season]` in the Assamese Bhaskarabda
+  solar calendar) and `তাৰিখ` (`tarikh`, formats today or a Gregorian date in Assamese), with
+  Python translation, VS Code syntax support, docs, and tests.
+
 ## [0.6.0] — 2026-11-30
 
 ### Added
@@ -221,7 +228,7 @@ All notable changes to this project are documented here. The format follows
   characters: >60 s before, ~0.4 s now).
 - **Trojan Source / terminal escapes:** invisible control characters (bidi overrides, ESC, NUL, …)
   are rejected in strings and comments (new error **L008**). Diagnostics show any control character
-  as a visible symbol (␛, �) and clip very long names and lines, so a crafted file can't send escape
+  as a visible symbol (␛, ) and clip very long names and lines, so a crafted file can't send escape
   sequences to the terminal through an error message or file name.
 - ZWJ/ZWNJ are allowed in names only after Assamese characters, so `naam` and `na‍am` can't be two
   different names that look the same.
@@ -279,7 +286,7 @@ audit.
 - Text that grows past JavaScript's limit was reported as R018 ("nesting too deep"). It is now R019.
 - Built-ins could be overwritten by plain assignment (`দৈৰ্ঘ্য = ৫`). This is now **R020**; shadowing
   with `ধৰা` still works.
-- `"…\` at the end of a line or file is reported as an unterminated string (L002) instead of an
+- `"…\\` at the end of a line or file is reported as an unterminated string (L002) instead of an
   invalid escape (L004).
 - Lone `\r` (classic Mac) line endings are treated as line breaks, including in error excerpts.
 - CLI output is written synchronously, so prompts always appear before input is read.

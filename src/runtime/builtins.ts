@@ -2,6 +2,7 @@ import { runtimeError } from '../errors/runtime-error';
 import { BUILTIN_NAMES, BUILTIN_ROMAN, type BuiltinKey } from '../language/glossary';
 import { ROMAN_TYPE_NAMES, typeName, type ValueKind } from '../language/types';
 import { assameseDigitsToAscii, graphemes } from '../lexer/unicode';
+import { formatGregorianAssamese, isValidGregorianDate, todayYmd, toBhaskarabda } from './calendar';
 import { reprValue } from './display';
 import { MAX_LIST_LENGTH, MAX_TEXT_LENGTH } from './limits';
 import {
@@ -276,6 +277,38 @@ const input = builtin(BUILTIN_NAMES.input, 0, 1, (args, ctx) => {
   return str(line);
 });
 
+function resolveCalendarArgs(
+  name: string,
+  args: readonly Value[],
+  ctx: BuiltinContext,
+): readonly [number, number, number] | null {
+  if (args.length === 0) return todayYmd();
+  if (args.length !== 3) {
+    throw runtimeError('R006', { name, min: 3, max: 3, got: args.length }, ctx.callSpan);
+  }
+  const y = argAt(args, 0);
+  if (y.kind !== 'number') return typeError(name, 0, ['number'], y, ctx);
+  const m = argAt(args, 1);
+  if (m.kind !== 'number') return typeError(name, 1, ['number'], m, ctx);
+  const d = argAt(args, 2);
+  if (d.kind !== 'number') return typeError(name, 2, ['number'], d, ctx);
+  if (!isValidGregorianDate(y.value, m.value, d.value)) return null;
+  return [y.value, m.value, d.value];
+}
+
+const bhaskarabda = builtin(BUILTIN_NAMES.bhaskarabda, 0, 3, (args, ctx) => {
+  const ymd = resolveCalendarArgs(BUILTIN_NAMES.bhaskarabda, args, ctx);
+  if (ymd === null) return NULL;
+  const cal = toBhaskarabda(ymd[0], ymd[1], ymd[2]);
+  return list([num(cal.year), str(cal.month), num(cal.day), str(cal.weekday), str(cal.season)]);
+});
+
+const tarikh = builtin(BUILTIN_NAMES.tarikh, 0, 3, (args, ctx) => {
+  const ymd = resolveCalendarArgs(BUILTIN_NAMES.tarikh, args, ctx);
+  if (ymd === null) return NULL;
+  return str(formatGregorianAssamese(ymd[0], ymd[1], ymd[2], (v) => ctx.display(num(v))));
+});
+
 /** All built-ins, keyed by their (already NFC) names. */
 export function createBuiltins(): ReadonlyMap<string, BuiltinFunctionValue> {
   const byKey: Readonly<Record<BuiltinKey, BuiltinFunctionValue>> = {
@@ -294,6 +327,8 @@ export function createBuiltins(): ReadonlyMap<string, BuiltinFunctionValue> {
     append,
     remove,
     input,
+    bhaskarabda,
+    tarikh,
   };
   const out = new Map<string, BuiltinFunctionValue>();
   for (const key of Object.keys(byKey) as BuiltinKey[]) {

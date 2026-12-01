@@ -28,7 +28,7 @@ This glossary is the source of truth for the language vocabulary. The same data 
 | `মিছা`                   | boolean false               | "false / untrue".                                                                                        | stable      |
 | `খালী`                   | null (absence of a value)   | "empty".                                                                                                 | stable      |
 | `আৰু`                     | logical AND (same as `&&`)  | "and".                                                                                                   | stable      |
-| `বা`                     | logical OR (same as `||`) | "or".                                                                                                    | stable      |
+| `বা`                     | logical OR (same as `\|\|`) | "or".                                                                                                    | stable      |
 | `নহয়`                    | logical NOT (same as `!`)   | "not / is not".                                                                                          | stable      |
 
 Every keyword and built-in also has romanised spellings (`dhora`, `kowa`, `jodi` …), listed in

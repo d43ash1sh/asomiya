@@ -178,6 +178,18 @@ const BUILTIN_INFO: Readonly<
     as: 'প্ৰশ্নটো দেখুৱাই এটা শাৰী ইনপুট পঢ়ে।',
     python: 'input()',
   },
+  bhaskarabda: {
+    signature: '(year?, month?, day?)',
+    en: 'Converts today or a Gregorian date to [year, month, day, weekday, season] in the Assamese Bhaskarabda calendar.',
+    as: 'আজিৰ বা দিয়া তাৰিখটো অসমীয়া ভাস্কৰাব্দ কেলেণ্ডাৰলৈ [বছৰ, মাহ, দিন, বাৰ, ঋতু] ৰূপান্তৰ কৰে।',
+    python: 'datetime.date',
+  },
+  tarikh: {
+    signature: '(year?, month?, day?)',
+    en: 'Formats today or a given Gregorian date in Assamese.',
+    as: 'আজিৰ বা দিয়া ইংৰাজী তাৰিখটো অসমীয়াত লিখে।',
+    python: 'datetime.date',
+  },
 };
 
 export const WORDS: readonly Word[] = [

@@ -100,6 +100,16 @@ const BUILTIN_DOCS = {
     en: 'Shows the question and reads one line of input.',
     as: 'প্ৰশ্নটো দেখুৱাই এটা শাৰী ইনপুট পঢ়ে।',
   },
+  bhaskarabda: {
+    sig: '(year?, month?, day?)',
+    en: 'Converts today or a Gregorian date to [year, month, day, weekday, season] in the Assamese Bhaskarabda calendar.',
+    as: 'আজিৰ বা দিয়া তাৰিখটো অসমীয়া ভাস্কৰাব্দ কেলেণ্ডাৰলৈ [বছৰ, মাহ, দিন, বাৰ, ঋতু] ৰূপান্তৰ কৰে।',
+  },
+  tarikh: {
+    sig: '(year?, month?, day?)',
+    en: 'Formats today or a given Gregorian date in Assamese.',
+    as: 'আজিৰ বা দিয়া ইংৰাজী তাৰিখটো অসমীয়াত লিখে।',
+  },
 };
 
 const overview = {
@@ -119,7 +129,7 @@ const overview = {
     en: (h) => `
 <div class="card-grid">
   <a class="card" href="${h.link('reference/keywords/')}"><strong>Keywords</strong><span>All 17 keywords, in Assamese and English letters.</span></a>
-  <a class="card" href="${h.link('reference/builtins/')}"><strong>Built-in functions</strong><span>দৈৰ্ঘ্য, প্ৰকাৰ, সংখ্যা, পাঠ, পূৰ্ণাংক, পৰমমান, আসন্ন, সৰ্বোচ্চ, সৰ্বনিম্ন, বিভাজন, যোৰা, আছে, সংযোজন, আঁতৰোৱা, সোধা.</span></a>
+  <a class="card" href="${h.link('reference/builtins/')}"><strong>Built-in functions</strong><span>দৈৰ্ঘ্য, প্ৰকাৰ, সংখ্যা, পাঠ, পূৰ্ণাংক, পৰমমান, আসন্ন, সৰ্বোচ্চ, সৰ্বনিম্ন, বিভাজন, যোৰা, আছে, সংযোজন, আঁতৰোৱা, সোধা, ভাস্কৰাব্দ, তাৰিখ.</span></a>
   <a class="card" href="${h.link('reference/errors/')}"><strong>Error codes</strong><span>Every error, with its message and an example.</span></a>
   <a class="card" href="${h.link('reference/cli/')}"><strong>CLI and REPL</strong><span>Commands, options and exit codes.</span></a>
   <a class="card" href="${h.link('reference/javascript-api/')}"><strong>JavaScript API</strong><span>Run Asomiya from your own code.</span></a>
@@ -128,7 +138,7 @@ const overview = {
     as: (h) => `
 <div class="card-grid">
   <a class="card" href="${h.link('reference/keywords/')}"><strong>মূল শব্দ</strong><span>১৭টা মূল শব্দ, অসমীয়া আৰু ইংৰাজী আখৰত।</span></a>
-  <a class="card" href="${h.link('reference/builtins/')}"><strong>অন্তৰ্নিৰ্মিত ফাংচন</strong><span>দৈৰ্ঘ্য, প্ৰকাৰ, সংখ্যা, পাঠ, পূৰ্ণাংক, পৰমমান, আসন্ন, সৰ্বোচ্চ, সৰ্বনিম্ন, বিভাজন, যোৰা, আছে, সংযোজন, আঁতৰোৱা, সোধা।</span></a>
+  <a class="card" href="${h.link('reference/builtins/')}"><strong>অন্তৰ্নিৰ্মিত ফাংচন</strong><span>দৈৰ্ঘ্য, প্ৰকাৰ, সংখ্যা, পাঠ, পূৰ্ণাংক, পৰমমান, আসন্ন, সৰ্বোচ্চ, সৰ্বনিম্ন, বিভাজন, যোৰা, আছে, সংযোজন, আঁতৰোৱা, সোধা, ভাস্কৰাব্দ, তাৰিখ।</span></a>
   <a class="card" href="${h.link('reference/errors/')}"><strong>ভুলৰ ক’ড</strong><span>প্ৰতিটো ভুল, বাৰ্তা আৰু উদাহৰণসহ।</span></a>
   <a class="card" href="${h.link('reference/cli/')}"><strong>CLI আৰু REPL</strong><span>কমাণ্ড, বিকল্প আৰু এক্সিট ক’ড।</span></a>
   <a class="card" href="${h.link('reference/javascript-api/')}"><strong>JavaScript API</strong><span>নিজৰ ক’ডৰ পৰা অসমীয়া চলাওক।</span></a>

@@ -28,7 +28,7 @@ This glossary is the source of truth for the language vocabulary. The same data 
 | `মিছা`                   | boolean false               | "false / untrue".                                                                                        | stable      |
 | `খালী`                   | null (absence of a value)   | "empty".                                                                                                 | stable      |
 | `আৰু`                     | logical AND (same as `&&`)  | "and".                                                                                                   | stable      |
-| `বা`                     | logical OR (same as `\|\|`) | "or".                                                                                                    | stable      |
+| `বা`                     | logical OR (same as `||`) | "or".                                                                                                    | stable      |
 | `নহয়`                    | logical NOT (same as `!`)   | "not / is not".                                                                                          | stable      |
 
 Every keyword and built-in also has romanised spellings (`dhora`, `kowa`, `jodi` …), listed in
@@ -60,23 +60,25 @@ These are **not** keywords yet. They are listed here so they are not given confl
 Built-ins are ordinary names, not keywords. A program can shadow them with its own `ধৰা` declaration,
 but cannot reassign them (R020).
 
-| Name      | Meaning          | Behaviour                                                                                                                   |
-| --------- | ---------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `দৈৰ্ঘ্য`   | "length"         | `দৈৰ্ঘ্য(x)` — length of a পাঠ (in grapheme clusters) or a তালিকা.                                                            |
-| `প্ৰকাৰ`   | "type/kind"      | `প্ৰকাৰ(x)` — the type name of `x` as a পাঠ, e.g. `"সংখ্যা"`.                                                                 |
-| `সংখ্যা`   | "number"         | `সংখ্যা(x)` — converts a পাঠ to a সংখ্যা. Returns `খালী` if it can't.                                                         |
-| `পাঠ`     | "text"           | `পাঠ(x)` — converts any value to its display text.                                                                          |
-| `পূৰ্ণাংক`  | "integer"        | `পূৰ্ণাংক(x)` — drops the fractional part (truncates toward zero).                                                            |
-| `পৰমমান`  | "absolute value" | `পৰমমান(x)` — non-negative magnitude of a সংখ্যা.                                                                            |
-| `আসন্ন`    | "rounded"        | `আসন্ন(x)` — rounds to the nearest whole number (halves round up).                                                           |
-| `সৰ্বোচ্চ`  | "maximum"        | `সৰ্বোচ্চ(a, b, …)` — largest of two or more numbers.                                                                         |
-| `সৰ্বনিম্ন` | "minimum"        | `সৰ্বনিম্ন(a, b, …)` — smallest of two or more numbers.                                                                       |
-| `বিভাজন`  | "split"          | `বিভাজন(পাঠ, বিভাজক)` — splits text on grapheme-cluster boundaries into a list.                                             |
-| `যোৰা`    | "join"           | `যোৰা(তালিকা, সংযোজক)` — joins a list of texts with a separator.                                                            |
-| `আছে`     | "contains"       | `আছে(পাঠ, উপপাঠ)` — `সঁচা` if text contains sub on grapheme-cluster boundaries, else `মিছা`.                                 |
-| `সংযোজন`  | "appending"      | `সংযোজন(তালিকা, মান)` — adds a value to the end of a list.                                                                  |
-| `আঁতৰোৱা`  | "removing"       | `আঁতৰোৱা(তালিকা)` / `আঁতৰোৱা(তালিকা, সূচী)` — removes and returns the last element (or element at index). Error R023 if empty. |
-| `সোধা`    | "ask"            | `সোধা()` or `সোধা(প্ৰশ্ন)` — reads one line of input. `খালী` at end of input.                                                 |
+| Name       | Meaning          | Behaviour                                                                                                                            |
+| ---------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `দৈৰ্ঘ্য`    | "length"         | `দৈৰ্ঘ্য(x)` — length of a পাঠ (in grapheme clusters) or a তালিকা.                                                                     |
+| `প্ৰকাৰ`    | "type/kind"      | `প্ৰকাৰ(x)` — the type name of `x` as a পাঠ, e.g. `"সংখ্যা"`.                                                                          |
+| `সংখ্যা`    | "number"         | `সংখ্যা(x)` — converts a পাঠ to a সংখ্যা. Returns `খালী` if it can't.                                                                  |
+| `পাঠ`      | "text"           | `পাঠ(x)` — converts any value to its display text.                                                                                   |
+| `পূৰ্ণাংক`   | "integer"        | `পূৰ্ণাংক(x)` — drops the fractional part (truncates toward zero).                                                                     |
+| `পৰমমান`   | "absolute value" | `পৰমমান(x)` — non-negative magnitude of a সংখ্যা.                                                                                     |
+| `আসন্ন`     | "rounded"        | `আসন্ন(x)` — rounds to the nearest whole number (halves round up).                                                                    |
+| `সৰ্বোচ্চ`   | "maximum"        | `সৰ্বোচ্চ(a, b, …)` — largest of two or more numbers.                                                                                  |
+| `সৰ্বনিম্ন`  | "minimum"        | `সৰ্বনিম্ন(a, b, …)` — smallest of two or more numbers.                                                                                |
+| `বিভাজন`   | "split"          | `বিভাজন(পাঠ, বিভাজক)` — splits text on grapheme-cluster boundaries into a list.                                                      |
+| `যোৰা`     | "join"           | `যোৰা(তালিকা, সংযোজক)` — joins a list of texts with a separator.                                                                     |
+| `আছে`      | "contains"       | `আছে(পাঠ, উপপাঠ)` — `সঁচা` if text contains sub on grapheme-cluster boundaries, else `মিছা`.                                          |
+| `সংযোজন`   | "appending"      | `সংযোজন(তালিকা, মান)` — adds a value to the end of a list.                                                                           |
+| `আঁতৰোৱা`   | "removing"       | `আঁতৰোৱা(তালিকা)` / `আঁতৰোৱা(তালিকা, সূচী)` — removes and returns the last element (or element at index). Error R023 if empty.          |
+| `সোধা`     | "ask"            | `সোধা()` or `সোধা(প্ৰশ্ন)` — reads one line of input. `খালী` at end of input.                                                          |
+| `ভাস্কৰাব্দ` | "Bhaskarabda"    | `ভাস্কৰাব্দ()` or `ভাস্কৰাব্দ(বছৰ, মাহ, দিন)` — returns `[বছৰ, মাহ, দিন, বাৰ, ঋতু]` in the Assamese solar calendar, or `খালী` if invalid. |
+| `তাৰিখ`    | "date"           | `তাৰিখ()` or `তাৰিখ(বছৰ, মাহ, দিন)` — formats today's or a given Gregorian date in Assamese, or `খালী` if invalid.                   |
 
 ## Type names — মানৰ প্ৰকাৰ
 

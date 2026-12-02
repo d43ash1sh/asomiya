@@ -82,6 +82,18 @@ export const CASES: readonly Case[] = [
   ),
   c('removing at bad index fails', `কোৱা(আঁতৰোৱা([1, 2], 5))`),
   c('removing with non-integer index fails', `কোৱা(আঁতৰোৱা([], 0.5))`),
+  c(
+    'Assamese calendar and date built-ins',
+    `কোৱা(ভাস্কৰাব্দ(২০২৬, ৪, ১৫), ভাস্কৰাব্দ(২০২৬, ৪, ১৪), ভাস্কৰাব্দ(২০২৪, ৩, ১৪))
+কোৱা(তাৰিখ(২০২৬, ৪, ১৫), তাৰিখ(২০২৬, ১১, ১৭))
+কোৱা(ভাস্কৰাব্দ(২০২৬, ২, ৩০), তাৰিখ(২০২৬, ১৩, ১), ভাস্কৰাব্দ(২০২৬, ৪.৫, ১))`,
+  ),
+  c('calendar in year 1, whose month began in year 0', `কোৱা(ভাস্কৰাব্দ(১, ১, ১), তাৰিখ(১, ১, ১))`),
+  c(
+    'Assamese calendar and date in roman mode',
+    `dhora t = bhaskarabda(2026, 4, 15)
+kowa(t, tarikh(2026, 4, 15))`,
+  ),
 
   // ── digits and words ──────────────────────────────────────────────────
   c('assamese digits', `কোৱা(১২৩ + 1, [1, 2.5], সঁচা, মিছা, খালী, পাঠ(-12.5) + "!")`),

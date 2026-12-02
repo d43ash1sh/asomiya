@@ -640,6 +640,76 @@ def ask(prompt=UNSET):
     ['sys', 'unicodedata'],
   ),
 
+  calendar_date: h(
+    `
+def calendar_date(fn_name, *args):
+    if len(args) == 0:
+        return datetime.date.today()
+    if len(args) != 3:
+        fail("R006", f"{fn_name} expects 3 argument(s) but got {len(args)}")
+    for v in args:
+        if kind(v) != "number":
+            fail("R014", f"{fn_name} needs numbers, not {kind(v)}")
+    y, m, d = args
+    if not (y.is_integer() and m.is_integer() and d.is_integer()):
+        return None
+    yi, mi, di = int(y), int(m), int(d)
+    if yi < 1 or yi > 9999 or mi < 1 or mi > 12 or di < 1 or di > 31:
+        return None
+    try:
+        return datetime.date(yi, mi, di)
+    except ValueError:
+        return None`,
+    ['kind', 'fail'],
+    ['datetime'],
+  ),
+
+  bhaskarabda_date: h(
+    `
+def bhaskarabda_date(*args):
+    """ভাস্কৰাব্দ: converts a Gregorian date to [year, month, day, weekday, season]."""
+    d = calendar_date("bhaskarabda", *args)
+    if d is None:
+        return None
+    days = ("দেওবাৰ", "সোমবাৰ", "মঙলবাৰ", "বুধবাৰ", "বৃহস্পতিবাৰ", "শুক্ৰবাৰ", "শনিবাৰ")
+    months = ("ব'হাগ", "জেঠ", "আহাৰ", "শাওন", "ভাদ", "আহিন", "কাতি", "আঘোণ", "পুহ", "মাঘ", "ফাগুন", "চ'ত")
+    seasons = ("গ্ৰীষ্ম", "বৰ্ষা", "শৰৎ", "হেমন্ত", "শীত", "বসন্ত")
+    transitions = (
+        (1, 15, 9), (2, 13, 10), (3, 15, 11), (4, 15, 0),
+        (5, 16, 1), (6, 16, 2), (7, 18, 3), (8, 18, 4),
+        (9, 18, 5), (10, 18, 6), (11, 17, 7), (12, 16, 8),
+    )
+    as_year = d.year - 594 if (d.month < 4 or (d.month == 4 and d.day < 15)) else d.year - 593
+    # Pooh began on 16 December of the year before; count from 1 January so year 1 needs no year 0.
+    start = datetime.date(d.year, 1, 1).toordinal() - 16
+    as_month_idx = 8
+    if not (d.month == 1 and d.day < 15):
+        for gm, gd, am in reversed(transitions):
+            if d.month > gm or (d.month == gm and d.day >= gd):
+                start = datetime.date(d.year, gm, gd).toordinal()
+                as_month_idx = am
+                break
+    as_day = d.toordinal() - start + 1
+    weekday = days[(d.weekday() + 1) % 7]
+    return [float(as_year), months[as_month_idx], float(as_day), weekday, seasons[as_month_idx // 2]]`,
+    ['calendar_date'],
+    ['datetime'],
+  ),
+
+  tarikh_text: h(
+    `
+def tarikh_text(*args):
+    """তাৰিখ: formats a Gregorian date in Assamese."""
+    d = calendar_date("tarikh", *args)
+    if d is None:
+        return None
+    days = ("দেওবাৰ", "সোমবাৰ", "মঙলবাৰ", "বুধবাৰ", "বৃহস্পতিবাৰ", "শুক্ৰবাৰ", "শনিবাৰ")
+    months = ("জানুৱাৰী", "ফেব্ৰুৱাৰী", "মাৰ্চ", "এপ্ৰিল", "মে'", "জুন", "জুলাই", "আগষ্ট", "ছেপ্টেম্বৰ", "অক্টোবৰ", "নৱেম্বৰ", "ডিচেম্বৰ")
+    weekday = days[(d.weekday() + 1) % 7]
+    return f"{weekday}, {number_text(float(d.day))} {months[d.month - 1]} {number_text(float(d.year))}"`,
+    ['calendar_date', 'number_text'],
+  ),
+
   undefined: h(
     `
 def undefined(name, *values):
@@ -687,6 +757,7 @@ export const HELPER_INTERNALS = [
   'math',
   'unicodedata',
   'bisect',
+  'datetime',
   're',
   'sys',
 ] as const;

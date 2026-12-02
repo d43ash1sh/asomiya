@@ -215,6 +215,8 @@ export const BUILTIN_NAMES = {
   append: 'সংযোজন',
   remove: 'আঁতৰোৱা',
   input: 'সোধা',
+  bhaskarabda: 'ভাস্কৰাব্দ',
+  tarikh: 'তাৰিখ',
 } as const;
 
 export type BuiltinKey = keyof typeof BUILTIN_NAMES;
@@ -236,4 +238,6 @@ export const BUILTIN_ROMAN: Readonly<Record<BuiltinKey, readonly string[]>> = {
   append: ['xonjojon', 'sonjojon', 'sanjojan'],
   remove: ['atorowa', 'aatorowa', 'atorua', 'atarowa', 'atarua'],
   input: ['xudha', 'sudha', 'xodha', 'sodha'],
+  bhaskarabda: ['bhaskarabda', 'bhaskarabdo', 'bhaskaravda'],
+  tarikh: ['tarikh', 'taarikh'],
 };

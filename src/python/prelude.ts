@@ -680,18 +680,16 @@ def bhaskarabda_date(*args):
         (9, 18, 5), (10, 18, 6), (11, 17, 7), (12, 16, 8),
     )
     as_year = d.year - 594 if (d.month < 4 or (d.month == 4 and d.day < 15)) else d.year - 593
-    if d.month == 1 and d.day < 15:
-        start = datetime.date(d.year - 1, 12, 16)
-        as_month_idx = 8
-    else:
-        start = datetime.date(d.year - 1, 12, 16)
-        as_month_idx = 8
+    # Pooh began on 16 December of the year before; count from 1 January so year 1 needs no year 0.
+    start = datetime.date(d.year, 1, 1).toordinal() - 16
+    as_month_idx = 8
+    if not (d.month == 1 and d.day < 15):
         for gm, gd, am in reversed(transitions):
             if d.month > gm or (d.month == gm and d.day >= gd):
-                start = datetime.date(d.year, gm, gd)
+                start = datetime.date(d.year, gm, gd).toordinal()
                 as_month_idx = am
                 break
-    as_day = (d - start).days + 1
+    as_day = d.toordinal() - start + 1
     weekday = days[(d.weekday() + 1) % 7]
     return [float(as_year), months[as_month_idx], float(as_day), weekday, seasons[as_month_idx // 2]]`,
     ['calendar_date'],

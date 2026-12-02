@@ -88,6 +88,7 @@ export const CASES: readonly Case[] = [
 কোৱা(তাৰিখ(২০২৬, ৪, ১৫), তাৰিখ(২০২৬, ১১, ১৭))
 কোৱা(ভাস্কৰাব্দ(২০২৬, ২, ৩০), তাৰিখ(২০২৬, ১৩, ১), ভাস্কৰাব্দ(২০২৬, ৪.৫, ১))`,
   ),
+  c('calendar in year 1, whose month began in year 0', `কোৱা(ভাস্কৰাব্দ(১, ১, ১), তাৰিখ(১, ১, ১))`),
   c(
     'Assamese calendar and date in roman mode',
     `dhora t = bhaskarabda(2026, 4, 15)
@@ -144,7 +145,7 @@ kowa(kowaa, doirghyo)`,
   c('text cannot change', `ধৰা s = "কখ"\ns[0] = "গ"`),
   c(
     'text order is by UTF-16 code units',
-    `কোৱা("😀" < "ｚ", "ｚ" < "😀", "a" < "b", "B" < "a", "ক" > "a", "" < "a", "ab" <= "ab", "😀" >= " ")`,
+    `কোৱা("😀" < "ｚ", "ｚ" < "😀", "a" < "b", "B" < "a", "ক" > "a", "" < "a", "ab" <= "ab", "😀" >= "￿")`,
   ),
   c('quotes and escapes in lists', `কোৱা(["a\\"b", "c\\\\d", "e\\nf", "\\t", "'x'"])`),
   c('escapes in text', `কোৱা("a\\"b", "c\\\\d", "e\\nf\\tg\\rh")`),

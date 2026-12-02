@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.0
+
+- Colours, hover help and completions for the calendar built-ins `ভাস্কৰাব্দ` and `তাৰিখ`. Runs on
+  Asomiya 0.7.0.
+
 ## 0.5.0
 
 - Colours, hover help and completions for the new built-ins: `পৰমমান`, `আসন্ন`, `সৰ্বোচ্চ`, `সৰ্বনিম্ন`

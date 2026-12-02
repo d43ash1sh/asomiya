@@ -102,8 +102,8 @@ const BUILTIN_DOCS = {
   },
   bhaskarabda: {
     sig: '(year?, month?, day?)',
-    en: 'Converts today or a Gregorian date to [year, month, day, weekday, season] in the Assamese Bhaskarabda calendar.',
-    as: 'আজিৰ বা দিয়া তাৰিখটো অসমীয়া ভাস্কৰাব্দ কেলেণ্ডাৰলৈ [বছৰ, মাহ, দিন, বাৰ, ঋতু] ৰূপান্তৰ কৰে।',
+    en: 'Converts today or a Gregorian date to [year, month, day, weekday, season] in the Assamese Bhaskarabda calendar. Month starts are fixed dates, so a day may differ slightly from a printed panjika.',
+    as: 'আজিৰ বা দিয়া তাৰিখটো অসমীয়া ভাস্কৰাব্দ কেলেণ্ডাৰলৈ [বছৰ, মাহ, দিন, বাৰ, ঋতু] ৰূপান্তৰ কৰে। মাহৰ আৰম্ভণি নিৰ্ধাৰিত তাৰিখেৰে ধৰা হৈছে, সেয়েহে ছপা পঞ্জিকাৰ সৈতে অলপ পাৰ্থক্য হ’ব পাৰে।',
   },
   tarikh: {
     sig: '(year?, month?, day?)',

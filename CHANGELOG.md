@@ -6,12 +6,15 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.7.0] — 2026-12-02
+
 ### Added
 
 - **Assamese calendar & date built-ins**: `ভাস্কৰাব্দ` (`bhaskarabda`, converts today or a Gregorian
   date `(year, month, day)` to `[year, month, day, weekday, season]` in the Assamese Bhaskarabda
   solar calendar) and `তাৰিখ` (`tarikh`, formats today or a Gregorian date in Assamese), with
-  Python translation, VS Code syntax support, docs, and tests.
+  Python translation, VS Code syntax support, docs, and tests. Thanks to Arnab Sharmah (#56).
+  Month starts use fixed dates, so a day can differ by one or two from a printed panjika.
 
 ## [0.6.0] — 2026-11-30
 

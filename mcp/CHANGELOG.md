@@ -1,5 +1,9 @@
 # Changelog — asomiya-mcp
 
+## [0.3.0] — 2026-12-02
+
+- Runs on Asomiya 0.7.0: the Assamese calendar built-ins `ভাস্কৰাব্দ` and `তাৰিখ`.
+
 ## [0.2.0] — 2026-11-30
 
 - Runs on Asomiya 0.6.0: new built-ins for maths (`পৰমমান`, `আসন্ন`, `সৰ্বোচ্চ`, `সৰ্বনিম্ন`), text

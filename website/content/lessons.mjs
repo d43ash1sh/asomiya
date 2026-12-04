@@ -40,8 +40,8 @@ export const LESSONS_PAGE = {
   scripts: ['lessons'],
   title: { en: 'Interactive lessons', as: 'ইণ্টাৰেক্টিভ পাঠ' },
   description: {
-    en: 'Learn to program in Assamese in 10 short lessons. Write code, press Run, and the page checks your answer. Nothing to install.',
-    as: "১০টা চুটি পাঠত অসমীয়াত প্ৰগ্ৰামিং শিকক। ক'ড লিখক, চলাওক টিপক, আৰু পৃষ্ঠাটোৱে আপোনাৰ উত্তৰ পৰীক্ষা কৰিব। একো ইনষ্টল কৰিব নালাগে।",
+    en: 'Learn to program in Assamese in 12 short lessons. Write code, press Run, and the page checks your answer. Nothing to install.',
+    as: "১২টা চুটি পাঠত অসমীয়াত প্ৰগ্ৰামিং শিকক। ক'ড লিখক, চলাওক টিপক, আৰু পৃষ্ঠাটোৱে আপোনাৰ উত্তৰ পৰীক্ষা কৰিব। একো ইনষ্টল কৰিব নালাগে।",
   },
   body: { en: body('en'), as: body('as') },
 };

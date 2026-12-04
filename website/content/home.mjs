@@ -66,7 +66,7 @@ const S = {
     docs: 'Read the docs',
     lessons: 'Start the lessons',
     lx: {
-      title: 'Learn by doing, in 10 short lessons',
+      title: 'Learn by doing, in 12 short lessons',
       items: [
         [
           'Write code, press Run',
@@ -224,7 +224,7 @@ const S = {
     docs: 'নথিপত্ৰ পঢ়ক',
     lessons: 'পাঠ আৰম্ভ কৰক',
     lx: {
-      title: 'কৰি কৰি শিকক, ১০টা চুটি পাঠত',
+      title: 'কৰি কৰি শিকক, ১২টা চুটি পাঠত',
       items: [
         [
           "ক'ড লিখক, চলাওক টিপক",

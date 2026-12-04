@@ -4,7 +4,8 @@
 // Everything the learner sees is built from text nodes: lesson text is never inserted as HTML.
 
 import { BAR_KEYS, keyInsert, prefersRoman, type BarKey } from '../playground/keybar';
-import { check, toAssameseDigits } from './lessons-check';
+import { drawCertificate } from './certificate';
+import { check, compare, slip, toAssameseDigits } from './lessons-check';
 import { LESSONS, UI, type Lesson, type Text } from './lessons-data';
 import { load, save } from './storage';
 
@@ -191,6 +192,73 @@ function setupLessons(): void {
     }
   };
 
+  /** Expected and printed output side by side, with the lines that differ marked. */
+  const showDifference = (expected: string, got: string): void => {
+    const table = el('table', 'lesson-diff');
+    const head = el('tr');
+    head.append(el('th', undefined, ui.expected), el('th', undefined, ui.yours));
+    table.append(head);
+    for (const row of compare(expected, got).slice(0, 12)) {
+      const tr = el('tr', row.same ? undefined : 'is-different');
+      tr.append(
+        el('td', undefined, toAssameseDigits(row.expected)),
+        el('td', undefined, toAssameseDigits(row.got)),
+      );
+      table.append(tr);
+    }
+    feedback.append(table);
+  };
+
+  /** Name box and buttons for the picture a learner can keep or share. */
+  const certificate = (): HTMLElement => {
+    const box = el('div', 'lesson-cert');
+    box.append(el('h3', undefined, ui.certHeading));
+    const name = el('input', 'lesson-cert-name');
+    name.type = 'text';
+    name.maxLength = 40;
+    name.placeholder = ui.certName;
+    name.setAttribute('aria-label', ui.certName);
+    const picture = async (): Promise<File | null> => {
+      const blob = await drawCertificate(name.value, LESSONS.length, lang);
+      return blob === null ? null : new File([blob], 'asomiya-lessons.png', { type: 'image/png' });
+    };
+    const download = el('button', 'btn btn-primary btn-sm', ui.certDownload);
+    download.type = 'button';
+    download.addEventListener('click', () => {
+      void picture().then((file) => {
+        if (file === null) return;
+        const link = el('a');
+        link.href = URL.createObjectURL(file);
+        link.download = file.name;
+        link.click();
+        setTimeout(() => {
+          URL.revokeObjectURL(link.href);
+        }, 1000);
+      });
+    });
+    const buttons = el('div', 'lesson-buttons');
+    buttons.append(download);
+    // Only phones and some browsers can hand a picture to another app.
+    const probe = new File([], 'a.png', { type: 'image/png' });
+    if (typeof navigator.canShare === 'function' && navigator.canShare({ files: [probe] })) {
+      const share = el('button', 'btn btn-secondary btn-sm', ui.certShare);
+      share.type = 'button';
+      share.addEventListener('click', () => {
+        void picture().then(async (file) => {
+          if (file === null) return;
+          try {
+            await navigator.share({ files: [file], text: 'https://asomiya.codes/lessons/' });
+          } catch {
+            // The learner closed the share sheet.
+          }
+        });
+      });
+      buttons.append(share);
+    }
+    box.append(name, buttons);
+    return box;
+  };
+
   const showInput = (lesson: Lesson): void => {
     const panel = stdin.closest('details');
     if (panel !== null) panel.hidden = lesson.stdin === undefined;
@@ -266,6 +334,7 @@ function setupLessons(): void {
     buttons.append(start, playground);
 
     content.replaceChildren(intro, meta, buttons, section);
+    if (done.size === LESSONS.length) content.prepend(certificate());
     actions.replaceChildren();
   };
 
@@ -396,7 +465,7 @@ function setupLessons(): void {
         goTo(0);
       });
       links.append(playground, guide, again);
-      card.append(links);
+      card.append(certificate(), links);
       nodes.push(card);
     }
 
@@ -427,7 +496,7 @@ function setupLessons(): void {
       done.add(lesson.id);
       save(DONE_KEY, JSON.stringify([...done]));
       const last = index === LESSONS.length - 1 || done.size === LESSONS.length;
-      finished = done.size === LESSONS.length && index === LESSONS.length - 1;
+      finished = done.size === LESSONS.length;
       render();
       say(last && finished ? ui.okLast : ui.ok, 'ok');
       if (matchMedia('(max-width: 920px)').matches) feedback.scrollIntoView({ block: 'nearest' });
@@ -444,10 +513,16 @@ function setupLessons(): void {
     if (verdict.kind === 'error') {
       render();
       say(ui.hasError, 'error');
+      const mistake = slip(detail.source);
+      if (mistake !== null) {
+        const tip = mistake === 'quote' ? ui.tipQuote : ui.tipBracket;
+        feedback.append(el('p', 'lesson-tip', tip));
+      }
       cheer('surprised');
     } else if (verdict.kind === 'wrong') {
       render();
-      say(verdict.got === '' ? ui.printedNothing : ui.wrongOutput(verdict.got), 'wrong');
+      say(verdict.got === '' ? ui.printedNothing : ui.compare, 'wrong');
+      if (verdict.got !== '') showDifference(lesson.expect, verdict.got);
       cheer('wink');
     } else {
       render();

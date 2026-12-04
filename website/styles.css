@@ -5238,7 +5238,7 @@ a.ds-tile:hover {
 
 .lesson-steps {
   display: grid;
-  grid-template-columns: repeat(10, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 4px;
   margin: 0;
   padding: 0;
@@ -5631,6 +5631,68 @@ body.has-keybar .lesson-keys {
 html[lang='as'] .lesson-content,
 html[lang='as'] .lesson-feedback {
   line-height: 1.8;
+}
+
+/* After a wrong answer: the two outputs side by side, and a tip, under the message. */
+.lesson-feedback {
+  flex-wrap: wrap;
+}
+
+.lesson-diff,
+.lesson-tip {
+  flex: 0 0 100%;
+  margin: 0;
+}
+
+.lesson-diff {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  background: var(--surface);
+  font:
+    500 0.95rem / 1.7 'Noto Sans Bengali',
+    'Geist',
+    sans-serif;
+}
+
+.lesson-diff th,
+.lesson-diff td {
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.lesson-diff th {
+  color: var(--ink-3);
+  font-size: 0.8rem;
+}
+
+.lesson-diff .is-different td:last-child {
+  background: var(--gold-soft);
+  font-weight: 700;
+}
+
+.lesson-cert {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 10px;
+}
+
+.lesson-cert h3 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.lesson-cert-name {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
 }
 
 /* A finished lesson that is also the current one keeps its green. */

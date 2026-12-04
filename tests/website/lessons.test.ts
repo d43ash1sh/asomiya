@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { check, normalise, toAssameseDigits } from '../../website/src/client/lessons-check';
+import {
+  check,
+  compare,
+  normalise,
+  slip,
+  toAssameseDigits,
+} from '../../website/src/client/lessons-check';
 import { LESSONS, UI, type Lesson } from '../../website/src/client/lessons-data';
 import { BUILTIN_NAMES, BUILTIN_ROMAN, KEYWORD_GLOSSARY } from '../../src/language/glossary';
 import { runSource } from '../../src/run';
@@ -93,6 +99,18 @@ describe('lessons', () => {
   it('shows expected output in the digits an Assamese program prints, and still accepts them', () => {
     expect(toAssameseDigits('Total: 100')).toBe('Total: ১০০');
     expect(normalise(toAssameseDigits('1\n2'))).toBe('1\n2');
+  });
+
+  it('marks only the lines of output that differ', () => {
+    expect(compare('1\n2', '১\n3\n4').map((row) => row.same)).toEqual([true, false, false]);
+  });
+
+  it('spots an unpaired quotation mark or bracket', () => {
+    expect(slip('কোৱা("অসম)')).toBe('quote');
+    expect(slip('কোৱা("অসম"')).toBe('bracket');
+    expect(slip('}')).toBe('bracket');
+    expect(slip('কোৱা("( \\" {") // (')).toBeNull();
+    for (const lesson of LESSONS) expect(slip(lesson.solution), lesson.id).toBeNull();
   });
 
   it('has the same words in both interface languages', () => {

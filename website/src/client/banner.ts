@@ -20,7 +20,7 @@ const WORDS = {
   en: {
     region: 'Announcement',
     label: 'New',
-    title: 'Learn Asomiya in 10 short lessons',
+    title: 'Learn Asomiya in 12 short lessons',
     text: 'Write code, press Run, and the page checks your answer. Free, in your browser.',
     cta: 'Start lesson 1',
     close: 'Close',
@@ -28,7 +28,7 @@ const WORDS = {
   as: {
     region: 'ঘোষণা',
     label: 'নতুন',
-    title: '১০টা চুটি পাঠত অসমীয়া শিকক',
+    title: '১২টা চুটি পাঠত অসমীয়া শিকক',
     text: "ক'ড লিখক, চলাওক টিপক, উত্তৰ পৰীক্ষা কৰক। বিনামূলীয়া, ব্ৰাউজাৰতেই।",
     cta: 'পাঠ ১ আৰম্ভ কৰক',
     close: 'বন্ধ কৰক',

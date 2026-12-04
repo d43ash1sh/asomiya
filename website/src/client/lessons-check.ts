@@ -54,3 +54,41 @@ export function check(
   }
   return { kind: 'ok' };
 }
+
+export interface Row {
+  readonly expected: string;
+  readonly got: string;
+  readonly same: boolean;
+}
+
+/** Line by line, what should have been printed beside what was (both already comparable). */
+export function compare(expected: string, got: string): Row[] {
+  const want = normalise(expected).split('\n');
+  const have = normalise(got).split('\n');
+  return Array.from({ length: Math.max(want.length, have.length) }, (_, i) => ({
+    expected: want[i] ?? '',
+    got: have[i] ?? '',
+    same: want[i] === have[i],
+  }));
+}
+
+/** The commonest slip in a program that failed: an unpaired quotation mark or bracket. */
+export function slip(source: string): 'quote' | 'bracket' | null {
+  const open: string[] = [];
+  const closes: Readonly<Record<string, string>> = { ')': '(', ']': '[', '}': '{' };
+  for (const line of source.split('\n')) {
+    let inText = false;
+    for (let i = 0; i < line.length; i += 1) {
+      const char = line.charAt(i);
+      if (inText) {
+        if (char === '\\') i += 1;
+        else if (char === '"') inText = false;
+      } else if (char === '"') inText = true;
+      else if (char === '/' && line.charAt(i + 1) === '/') break;
+      else if (char === '(' || char === '[' || char === '{') open.push(char);
+      else if (char in closes && open.pop() !== closes[char]) return 'bracket';
+    }
+    if (inText) return 'quote';
+  }
+  return open.length > 0 ? 'bracket' : null;
+}

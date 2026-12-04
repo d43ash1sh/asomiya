@@ -3,6 +3,7 @@
 // every run (the 'asomiya:run-finished' event) checks the answer and remembers what is done.
 // Everything the learner sees is built from text nodes: lesson text is never inserted as HTML.
 
+import { BAR_KEYS, keyInsert, prefersRoman, type BarKey } from '../playground/keybar';
 import { check, toAssameseDigits } from './lessons-check';
 import { LESSONS, UI, type Lesson, type Text } from './lessons-data';
 import { load, save } from './storage';
@@ -50,6 +51,63 @@ function el<K extends keyof HTMLElementTagNameMap>(
   return node;
 }
 
+/** The keys a beginner needs, so no Assamese keyboard is required. */
+const LESSON_KEYS = [
+  'কোৱা',
+  '" "',
+  '( )',
+  '{ }',
+  '=',
+  '+',
+  '<',
+  'ধৰা',
+  'যদি',
+  "নহ'লে",
+  'যেতিয়ালৈকে',
+  'ফাংচন',
+  'ঘূৰাইদিয়া',
+  'সোধা',
+];
+
+/** A row of tap-to-insert keys above the lesson's editor. */
+function addKeys(editor: HTMLTextAreaElement): void {
+  const row = el('div', 'lesson-keys');
+  row.setAttribute('role', 'toolbar');
+  row.setAttribute('aria-label', ui.keysLabel);
+  const keys: { button: HTMLButtonElement; key: BarKey }[] = [];
+  for (const label of LESSON_KEYS) {
+    const key = BAR_KEYS.find((k) => k.label === label);
+    if (key === undefined) continue;
+    const button = el('button', key.roman === undefined ? 'key key-symbol' : 'key');
+    button.type = 'button';
+    button.addEventListener('click', () => {
+      const insert = keyInsert(
+        key,
+        editor.value,
+        editor.selectionStart,
+        prefersRoman(editor.value),
+      );
+      const start = editor.selectionStart;
+      editor.focus();
+      editor.setRangeText(insert.text, start, editor.selectionEnd, 'end');
+      editor.setSelectionRange(start + insert.cursor, start + insert.cursor);
+      editor.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    keys.push({ button, key });
+    row.append(button);
+  }
+  const relabel = (): void => {
+    const roman = prefersRoman(editor.value);
+    for (const { button, key } of keys) {
+      const word = roman && key.roman !== undefined ? key.roman : key.label;
+      button.textContent = key.kind === 'call' ? `${word}()` : word;
+    }
+  };
+  editor.addEventListener('input', relabel);
+  relabel();
+  editor.closest('.editor')?.before(row);
+}
+
 function readDone(): Set<string> {
   try {
     const parsed: unknown = JSON.parse(load(DONE_KEY) ?? '[]');
@@ -74,6 +132,7 @@ function setupLessons(): void {
   const stdin = textarea('stdin');
   if (!count || !steps || !title || !content || !feedback || !actions || !editor || !stdin) return;
 
+  addKeys(editor);
   const done = readDone();
   let index = 0;
   let failures = 0;
@@ -120,6 +179,21 @@ function setupLessons(): void {
     );
     icon.setAttribute('aria-hidden', 'true');
     feedback.append(icon, el('span', undefined, message));
+    // The next step sits right beside the good news.
+    if (kind === 'ok' && index < LESSONS.length - 1) {
+      const onward = el('button', 'btn btn-primary btn-sm lesson-onward', `${ui.next} →`);
+      onward.type = 'button';
+      onward.addEventListener('click', () => {
+        goTo(index + 1);
+        title.scrollIntoView({ block: 'start' });
+      });
+      feedback.append(onward);
+    }
+  };
+
+  const showInput = (lesson: Lesson): void => {
+    const panel = stdin.closest('details');
+    if (panel !== null) panel.hidden = lesson.stdin === undefined;
   };
 
   const goTo = (i: number): void => {
@@ -132,6 +206,7 @@ function setupLessons(): void {
     const lesson = lessonAt(index);
     setEditor(lesson.starter);
     stdin.value = lesson.stdin ?? '';
+    showInput(lesson);
     byId('clear')?.click();
     history.replaceState(null, '', `#${index + 1}`);
     render();
@@ -355,10 +430,17 @@ function setupLessons(): void {
       finished = done.size === LESSONS.length && index === LESSONS.length - 1;
       render();
       say(last && finished ? ui.okLast : ui.ok, 'ok');
+      if (matchMedia('(max-width: 920px)').matches) feedback.scrollIntoView({ block: 'nearest' });
       cheer('delighted');
       return;
     }
     failures += 1;
+    // On a phone the answer is below the editor and output: bring it into view.
+    if (matchMedia('(max-width: 920px)').matches) {
+      requestAnimationFrame(() => {
+        feedback.scrollIntoView({ block: 'nearest' });
+      });
+    }
     if (verdict.kind === 'error') {
       render();
       say(ui.hasError, 'error');
@@ -378,6 +460,7 @@ function setupLessons(): void {
     // Behind the card the editor shows the first lesson's code, so the page is not empty.
     setEditor(lessonAt(index).starter);
     stdin.value = lessonAt(index).stdin ?? '';
+    showInput(lessonAt(index));
     render();
   } else {
     goTo(index);

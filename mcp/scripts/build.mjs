@@ -69,7 +69,7 @@ async function buildServer() {
     outDir: join(MCP, 'dist'),
     format: ['esm'],
     platform: 'node',
-    target: 'node20',
+    target: 'node22',
     minify: true,
     sourcemap: false,
     splitting: false,

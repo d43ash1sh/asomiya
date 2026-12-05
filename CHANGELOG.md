@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- **Node.js 22.12 or newer is now required** (#67). Node.js 20 reached end of life in April 2026,
+  and the test and CLI tools now need Node 22.12. CI tests Node 22 and 24 on Linux, macOS and
+  Windows. The browser playground, lessons and VS Code extension are not affected.
+- Updated commander to 15.
+
 ## [0.7.0] — 2026-12-02
 
 ### Added

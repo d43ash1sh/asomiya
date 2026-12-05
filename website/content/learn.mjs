@@ -92,7 +92,7 @@ const installation = {
 ${h.h2('try-online', 'Try it online')}
 <p>The <a href="${h.playground}">playground</a> runs the real interpreter in your browser. Nothing is sent to a server.</p>
 ${h.h2('requirements', 'Requirements')}
-<p>You need <a href="https://nodejs.org" target="_blank" rel="noopener noreferrer">Node.js</a> 20 or newer. Check your version:</p>
+<p>You need <a href="https://nodejs.org" target="_blank" rel="noopener noreferrer">Node.js</a> 22.12 or newer. Check your version:</p>
 ${h.shell('node --version')}
 ${h.h2('install', 'Install')}
 ${h.shell('npm install -g asomiya')}
@@ -122,7 +122,7 @@ ${h.shell('claude mcp add asomiya -- npx -y asomiya-mcp')}
 ${h.h2('try-online', 'অনলাইনত চলাই চাওক')}
 <p><a href="${h.playground}">প্লেগ্ৰাউণ্ড</a>-এ আপোনাৰ ব্ৰাউজাৰতে সঁচা ইণ্টাৰপ্ৰেটাৰটো চলায়। কোনো চাৰ্ভাৰলৈ একো নাযায়।</p>
 ${h.h2('requirements', 'কি লাগিব')}
-<p><a href="https://nodejs.org" target="_blank" rel="noopener noreferrer">Node.js</a> ২০ বা তাতকৈ নতুন সংস্কৰণ লাগিব। আপোনাৰ সংস্কৰণ চাওক:</p>
+<p><a href="https://nodejs.org" target="_blank" rel="noopener noreferrer">Node.js</a> ২২.১২ বা তাতকৈ নতুন সংস্কৰণ লাগিব। আপোনাৰ সংস্কৰণ চাওক:</p>
 ${h.shell('node --version')}
 ${h.h2('install', 'ইনষ্টল কৰক')}
 ${h.shell('npm install -g asomiya')}

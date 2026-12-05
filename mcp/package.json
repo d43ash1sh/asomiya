@@ -1,6 +1,6 @@
 {
   "name": "asomiya-mcp",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "MCP server for Asomiya (অসমীয়া), the programming language in Assamese: lets Claude, ChatGPT, VS Code and other AI apps write, check, run and explain Asomiya code, with an in-chat playground.",
   "mcpName": "io.github.d43ash1sh/asomiya",
   "keywords": [

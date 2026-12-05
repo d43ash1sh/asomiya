@@ -447,7 +447,7 @@ ${h.table(
     ],
   ],
 )}
-<p>The package also exports the lexer (<code>tokenize</code>), parser (<code>parse</code>), the keyword glossary and the error catalogue. It is fully typed and ships ES modules for Node.js 20+.</p>`,
+<p>The package also exports the lexer (<code>tokenize</code>), parser (<code>parse</code>), the keyword glossary and the error catalogue. It is fully typed and ships ES modules for Node.js 22.12+.</p>`,
     as: (h) => `
 ${h.shell('npm install asomiya')}
 ${h.h2('run-source', 'runSource')}
@@ -475,7 +475,7 @@ ${h.table(
     ],
   ],
 )}
-<p>পেকেজটোৱে লেক্সাৰ (<code>tokenize</code>), পাৰ্চাৰ (<code>parse</code>), মূল শব্দৰ তালিকা আৰু ভুলৰ তালিকাও দিয়ে। ই সম্পূৰ্ণ টাইপ কৰা আৰু Node.js ২০+ ৰ বাবে ES মডিউল।</p>`,
+<p>পেকেজটোৱে লেক্সাৰ (<code>tokenize</code>), পাৰ্চাৰ (<code>parse</code>), মূল শব্দৰ তালিকা আৰু ভুলৰ তালিকাও দিয়ে। ই সম্পূৰ্ণ টাইপ কৰা আৰু Node.js ২২.১২+ ৰ বাবে ES মডিউল।</p>`,
   },
 };
 

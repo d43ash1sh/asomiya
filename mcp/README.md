@@ -25,7 +25,7 @@ Assamese or English.
 
 ## Install
 
-You need [Node.js](https://nodejs.org) 20 or newer.
+You need [Node.js](https://nodejs.org) 22.12 or newer.
 
 **Claude Desktop:** download `asomiya-<version>.mcpb` from the
 [releases page](https://github.com/d43ash1sh/asomiya/releases) and double-click it. Or add this to

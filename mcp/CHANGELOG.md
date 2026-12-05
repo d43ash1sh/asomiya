@@ -1,5 +1,9 @@
 # Changelog — asomiya-mcp
 
+## [Unreleased]
+
+- Node.js 22.12 or newer is now required (Node.js 20 reached end of life in April 2026).
+
 ## [0.3.0] — 2026-12-02
 
 - Runs on Asomiya 0.7.0: the Assamese calendar built-ins `ভাস্কৰাব্দ` and `তাৰিখ`.

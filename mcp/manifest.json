@@ -53,6 +53,6 @@
   "license": "MIT",
   "compatibility": {
     "platforms": ["darwin", "win32", "linux"],
-    "runtimes": { "node": ">=20.0.0" }
+    "runtimes": { "node": ">=22.12.0" }
   }
 }

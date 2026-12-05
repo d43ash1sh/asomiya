@@ -78,7 +78,7 @@
     "SECURITY.md"
   ],
   "engines": {
-    "node": ">=20"
+    "node": ">=22.12"
   },
   "scripts": {
     "build": "tsup",
@@ -101,7 +101,7 @@
     "mcp:pack": "npm run mcp:build && cd mcp && npx --yes @anthropic-ai/mcpb@2.1.2 pack . asomiya.mcpb"
   },
   "dependencies": {
-    "commander": "14.0.3"
+    "commander": "15.1.0"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

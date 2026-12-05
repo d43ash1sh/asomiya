@@ -42,7 +42,7 @@ const S = {
     askTitle: 'Asked in English letters, answered in Assamese',
     ask: 'Asked: “Asomiyat ekhon program likha jiye 1 ru 10 loike sonkhyabur jog kore.” Claude read the guide, wrote this, ran it and showed the real output:',
     setupTitle: 'Set it up',
-    needs: `You need ${ext('https://nodejs.org', 'Node.js')} 20 or newer. Then pick your app:`,
+    needs: `You need ${ext('https://nodejs.org', 'Node.js')} 22.12 or newer. Then pick your app:`,
     apps: [
       [
         'Claude Desktop',
@@ -89,7 +89,7 @@ const S = {
     askTitle: 'ইংৰাজী আখৰত সোধা, অসমীয়াত উত্তৰ',
     ask: 'সোধা হ’ল: “Asomiyat ekhon program likha jiye 1 ru 10 loike sonkhyabur jog kore.” Claude-এ নিৰ্দেশিকা পঢ়িলে, এইটো লিখিলে, চলালে আৰু সঁচা ফলাফল দেখুৱালে:',
     setupTitle: 'ব্যৱহাৰ কৰিবলৈ সাজু কৰক',
-    needs: `${ext('https://nodejs.org', 'Node.js')} ২০ বা তাতকৈ নতুন সংস্কৰণ লাগিব। তাৰ পিছত আপোনাৰ এপটো বাছক:`,
+    needs: `${ext('https://nodejs.org', 'Node.js')} ২২.১২ বা তাতকৈ নতুন সংস্কৰণ লাগিব। তাৰ পিছত আপোনাৰ এপটো বাছক:`,
     apps: [
       [
         'Claude Desktop',

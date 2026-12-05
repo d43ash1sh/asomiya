@@ -71,7 +71,7 @@ You can run it without installing anything in the [playground](https://asomiya.c
 
 **No install needed:** open the playground at **[asomiya.codes](https://asomiya.codes)** and press ▶.
 
-Node.js 20+ is only needed to use the CLI or library locally.
+Node.js 22.12+ is only needed to use the CLI or library locally.
 
 Or install the command-line tool:
 
@@ -89,14 +89,14 @@ asomiya            # start the interactive REPL
   exact spot. Typos get a hint: `kowaa` → _did you mean `kowa` (কোৱা)?_
 - **A real language.** Variables, conditions, loops, functions, recursion, closures, lists and
   input. A real lexer, parser and interpreter, written in TypeScript.
-- **Runs anywhere.** A CLI and REPL for Node.js 20+, a browser playground, and a library API.
+- **Runs anywhere.** A CLI and REPL for Node.js 22.12+, a browser playground, and a library API.
 - **Safe to run other people's code.** Programs can't touch files or the network, and loops,
   recursion and memory are limited. See [SECURITY.md](https://github.com/d43ash1sh/asomiya/blob/main/SECURITY.md).
 - **Well tested.** Over 400 tests, run on Linux, macOS and Windows.
 
 ## Installation
 
-Requires [Node.js](https://nodejs.org) 20 or newer.
+Requires [Node.js](https://nodejs.org) 22.12 or newer.
 
 ```sh
 npm install -g asomiya

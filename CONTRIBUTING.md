@@ -14,7 +14,7 @@ npm install
 npm run check     # typecheck + lint + format check + tests
 ```
 
-Node.js 20+ is required.
+Node.js 22.12+ is required.
 
 ## Ground rules
 

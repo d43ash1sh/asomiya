@@ -292,6 +292,12 @@ claude mcp add asomiya -- npx -y asomiya-mcp
 
 Other apps, and the one-click Claude Desktop extension: [asomiya.codes/ai](https://asomiya.codes/ai/).
 
+[![asomiya-mcp MCP server](https://glama.ai/mcp/servers/d43ash1sh/asomiya/badges/score.svg)](https://glama.ai/mcp/servers/d43ash1sh/asomiya)
+
+The server is also listed on [Glama](https://glama.ai/mcp/servers/d43ash1sh/asomiya), where you can
+browse its tools, check its quality score and try it online with the
+[MCP Inspector](https://glama.ai/mcp/inspector) before installing it.
+
 ## Use as a library
 
 ```ts

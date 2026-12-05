@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+## [0.4.0] — 2026-12-05
+
+- Runs on Asomiya 0.8.0.
 - Node.js 22.12 or newer is now required (Node.js 20 reached end of life in April 2026).
 
 ## [0.3.0] — 2026-12-02

@@ -6,12 +6,21 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.8.0] — 2026-12-05
+
 ### Changed
 
 - **Node.js 22.12 or newer is now required** (#67). Node.js 20 reached end of life in April 2026,
   and the test and CLI tools now need Node 22.12. CI tests Node 22 and 24 on Linux, macOS and
   Windows. The browser playground, lessons and VS Code extension are not affected.
 - Updated commander to 15.
+- Development tools updated: vitest 5, tsup 9, and fixes for the cross-spawn and minimatch
+  advisories (#51, #52, #53, #63; dev-only).
+
+### Website
+
+- Interactive lessons at asomiya.codes/lessons: now 12 lessons, with tap-to-insert Assamese keys,
+  a layout for phones, side-by-side feedback on wrong answers, and a finish card (#60, #61).
 
 ## [0.7.0] — 2026-12-02
 

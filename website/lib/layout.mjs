@@ -36,7 +36,7 @@ const CSP = [
 
 // Geist for text, Red Hat Display for headings, Geist Mono for code, Noto Sans Bengali for Assamese.
 const FONTS =
-  'https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Red+Hat+Display:ital,wght@0,500;0,700;1,500;1,700&family=Geist+Mono:wght@400;500&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap';
+  'https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Red+Hat+Display:ital,wght@0,500;0,700;1,500;1,700&family=Geist+Mono:wght@400;500&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap';
 
 const ROOT = new URL('../', import.meta.url);
 const fingerprints = new Map();
@@ -85,29 +85,50 @@ function milestoneDialog(page, lang) {
   if (MILESTONE.id === '') return '';
   const t = UI.en.milestone;
   const prefix = lang === 'as' ? 'as/' : '';
-  const nums = [MILESTONE.total, MILESTONE.npm, MILESTONE.extension];
-  const stats = nums
+  const sum = MILESTONE.parts.reduce((n, p) => n + p.count, 0);
+  // The breakdown bar is an SVG (the CSP allows no inline styles), drawn at build time.
+  let x = 0;
+  const segments = MILESTONE.parts
+    .map((p, i) => {
+      const w = Math.max(6, (p.count / sum) * 1000);
+      const rect = `<rect class="ms-seg-${i}" x="${x.toFixed(1)}" y="0" width="${Math.max(0, w - 6).toFixed(1)}" height="12" rx="6"/>`;
+      x += w;
+      return rect;
+    })
+    .join('');
+  const legend = MILESTONE.parts
     .map(
-      (n, i) =>
-        `<div class="ms-stat${i === 0 ? ' ms-stat-main' : ''}"><strong>${esc(n)}</strong><span>${esc(t.stats[i])}</span></div>`,
+      (p, i) =>
+        `<li><span class="ms-dot ms-seg-${i}" aria-hidden="true"></span><span class="ms-leg-name">${esc(p.name)}<small>${esc(p.note)}</small></span><span class="ms-leg-num">${p.count.toLocaleString('en-US')}</span></li>`,
     )
     .join('');
-  const rows = t.rows
-    .map(([k, v]) => `<div class="ms-row"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`)
+  const features = t.features
+    .map(
+      ([ic, title, text]) =>
+        `<li><span class="ms-ficon" aria-hidden="true">${icon(ic)}</span><span><strong>${esc(title)}</strong><span>${esc(text)}</span></span></li>`,
+    )
     .join('');
   return `<template id="milestone-template">
-<dialog class="ms" aria-labelledby="ms-title" lang="en">
+<dialog class="ms" aria-labelledby="ms-title" lang="en" tabindex="-1">
   <div class="ms-card">
     <div class="ms-side">
-      <div class="ms-key" aria-hidden="true">অ</div>
-      <div class="ms-stats">${stats}</div>
+      <div class="ms-brand">${logo(28)}<span>asomiya</span></div>
+      <div class="ms-hero">
+        <p class="ms-hero-label">${esc(t.heroLabel)}</p>
+        <p class="ms-hero-num">${esc(MILESTONE.total)}</p>
+        <p class="ms-hero-sub">${esc(t.heroSub(MILESTONE.launched))}</p>
+      </div>
+      <div class="ms-split">
+        <svg class="ms-bar" viewBox="0 0 1000 12" preserveAspectRatio="none" aria-hidden="true" focusable="false">${segments}</svg>
+        <ul class="ms-legend">${legend}</ul>
+      </div>
     </div>
     <div class="ms-main">
       <button class="ms-close" type="button" data-ms-close aria-label="${esc(t.close)}">${icon('close')}</button>
-      <p class="ms-eyebrow">${esc(t.eyebrow)}</p>
-      <h2 class="ms-title" id="ms-title">${t.title(esc(MILESTONE.total))}</h2>
+      <p class="ms-eyebrow"><span aria-hidden="true"></span>${esc(t.eyebrow)}</p>
+      <h2 class="ms-title" id="ms-title">${t.title}</h2>
       <p class="ms-text">${esc(t.text)}</p>
-      <dl class="ms-rows">${rows}</dl>
+      <ul class="ms-features">${features}</ul>
       <div class="ms-actions">
         <a class="ms-cta" href="${rel(page.url, `${prefix}learn/installation/`)}" data-ms-go>${esc(t.cta)} <span aria-hidden="true">→</span></a>
         <a class="ms-link" href="${rel(page.url, `${prefix}lessons/`)}" data-ms-go>${esc(t.secondary)}</a>

@@ -89,3 +89,17 @@ export const EXTENSION = {
   source: `${SITE.repo}/tree/main/editors/vscode`,
   changelog: `${SITE.repo}/blob/main/editors/vscode/CHANGELOG.md`,
 };
+
+/**
+ * The downloads milestone: a thin bar above the top menu on every page, and a one-time popup.
+ * Counted by hand from npm (asomiya + asomiya-mcp), Open VSX, the VS Code Marketplace and GitHub
+ * release files. Change `id` for the next milestone, so visitors who closed this one see it again.
+ * Shown in English on both the English and Assamese pages. Set `id` to '' to take both away.
+ */
+export const MILESTONE = {
+  id: 'downloads-4900',
+  countedOn: '6 Dec 2026',
+  total: '4,900+',
+  npm: '3,900+',
+  extension: '900+',
+};

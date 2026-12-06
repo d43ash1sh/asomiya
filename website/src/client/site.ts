@@ -2,6 +2,7 @@
 import { save, SCRIPT_KEY, THEME_KEY } from './storage';
 import './motion';
 import './mascot';
+import './milestone';
 import './banner';
 import { startAnalytics } from './analytics';
 

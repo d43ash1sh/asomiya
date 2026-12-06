@@ -49,6 +49,26 @@ export const UI = {
     note: 'Note',
     tip: 'Tip',
     warning: 'Watch out',
+    milestone: {
+      chip: 'Milestone',
+      bar: (n) =>
+        `<strong>${n} downloads</strong><span class="announce-sep" aria-hidden="true">·</span><span class="announce-more">Asomiya passed 4,900 downloads on npm and VS Code. Thank you!</span>`,
+      barCta: 'Install now',
+      close: 'Close',
+      dialog: 'Asomiya passed 4,900 downloads',
+      eyebrow: 'A milestone for Asomiya',
+      title: (n) => `Code in Assamese. <em>${n} downloads</em> and counting.`,
+      text: 'Thank you to everyone in Assam and beyond who installed Asomiya, tried it and shared it.',
+      stats: ['Total downloads', 'From npm', 'VS Code extension'],
+      rows: [
+        ['npm', 'The asomiya CLI, plus asomiya-mcp for AI'],
+        ['VS Code', 'On the Marketplace and Open VSX'],
+        ['Free', 'Open source, MIT licensed'],
+      ],
+      cta: 'Install Asomiya',
+      secondary: 'Start the free lessons',
+      source: (d) => `Counted from npm, VS Code Marketplace, Open VSX and GitHub on ${d}.`,
+    },
   },
   as: {
     homeLabel: 'মূল পৃষ্ঠা',

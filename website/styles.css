@@ -5995,3 +5995,516 @@ html[lang='as'] .lesson-banner-cta {
     display: none;
   }
 }
+
+/* ── the downloads milestone (layout.mjs + src/client/milestone.ts) ── */
+
+/* The thin bar above the top menu. */
+.announce {
+  position: relative;
+  font-family: var(--font);
+  z-index: 51;
+  background: #1c1917;
+  color: #e7e5e4;
+  border-bottom: 1px solid #2e2a27;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  overflow: hidden;
+  max-height: 80px;
+  transition:
+    max-height 0.3s ease,
+    opacity 0.25s ease;
+}
+
+:root[data-theme='dark'] .announce {
+  background: #0b0a09;
+}
+
+:root[data-announce='closed'] .announce {
+  display: none;
+}
+
+.announce.is-closing {
+  max-height: 0;
+  opacity: 0;
+}
+
+.announce-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 9px 56px;
+}
+
+.announce-chip {
+  flex: none;
+  padding: 2px 9px;
+  border-radius: 5px;
+  background: #dc2626;
+  color: #fff;
+  font: 700 0.68rem / 1.5 var(--font);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.announce-text {
+  margin: 0;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.announce-text strong {
+  color: #fff;
+  font-weight: 600;
+}
+
+.announce-sep {
+  margin: 0 8px;
+  color: #78716c;
+}
+
+.announce-more {
+  color: #d6d3d1;
+}
+
+.announce-cta {
+  flex: none;
+  color: #f2c14e;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.announce-cta:hover {
+  color: #f7d47a;
+}
+
+.announce-close {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #a8a29e;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.announce-close .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.announce-close:hover {
+  background: rgb(255 255 255 / 0.1);
+  color: #fff;
+}
+
+.announce-close:focus-visible,
+.announce-cta:focus-visible {
+  outline: 2px solid #f2c14e;
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  .announce-inner {
+    justify-content: flex-start;
+    padding: 9px 48px 9px 16px;
+  }
+
+  .announce-sep,
+  .announce-more {
+    display: none;
+  }
+}
+
+/* The popup: a dark panel of numbers beside a light panel of text, like a printed card. */
+.ms {
+  width: min(1020px, calc(100vw - 32px));
+  font: 400 16px / 1.7 var(--font);
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  background: transparent;
+  color: var(--ink);
+  overflow: visible;
+}
+
+.ms[open] {
+  animation: ms-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.ms.is-closing {
+  animation: ms-out 0.25s ease both;
+}
+
+.ms::backdrop {
+  background: rgb(12 10 9 / 0.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: ms-fade 0.4s ease both;
+}
+
+.ms.is-closing::backdrop {
+  animation: ms-fade 0.25s ease reverse both;
+}
+
+@keyframes ms-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+}
+
+@keyframes ms-out {
+  to {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+}
+
+@keyframes ms-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.ms-card {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  min-height: 500px;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  box-shadow:
+    0 40px 100px -30px rgb(0 0 0 / 0.7),
+    0 0 0 1px rgb(0 0 0 / 0.08);
+}
+
+/* Left: the numbers, on a deep panel with a gold glow behind them. */
+.ms-side {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+  padding: 44px 36px;
+  background:
+    radial-gradient(420px 340px at 30% 28%, rgb(242 193 78 / 0.16), transparent 70%),
+    radial-gradient(380px 320px at 80% 100%, rgb(63 64 250 / 0.22), transparent 70%),
+    linear-gradient(160deg, #1f1b18, #0e0c0b);
+  color: #fff;
+}
+
+.ms-key {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid #d4a032;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #f7d47a, #f2c14e);
+  color: #292524;
+  font: 700 1.45rem / 1 var(--font-as);
+  box-shadow:
+    inset 0 -3px 0 #d4a032,
+    0 10px 30px -8px rgb(242 193 78 / 0.55);
+}
+
+.ms-stats {
+  display: grid;
+  gap: 14px;
+}
+
+.ms-stat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 20px 24px;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.025));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+}
+
+.ms-stat strong {
+  color: #f2c14e;
+  font: 700 2.1rem / 1 var(--display);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.ms-stat-main strong {
+  font-size: 2.7rem;
+}
+
+.ms-stat span {
+  max-width: 150px;
+  color: #e7e5e4;
+  font: 600 0.72rem / 1.45 var(--mono);
+  letter-spacing: 0.12em;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+/* Right: what it means, and where to go next. */
+.ms-main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 52px 48px 34px;
+  background: #faf8f3;
+  color: #1c1917;
+}
+
+:root[data-theme='dark'] .ms-main {
+  background: #1c1917;
+  color: #f5f5f4;
+}
+
+.ms-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 2px solid #d4a032;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.ms-close:hover {
+  background: rgb(242 193 78 / 0.18);
+}
+
+.ms-eyebrow {
+  margin: 0 0 14px;
+  color: #b91c1c;
+  font: 600 0.74rem / 1.4 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+:root[data-theme='dark'] .ms-eyebrow {
+  color: #f87171;
+}
+
+.ms-title {
+  margin: 0;
+  padding-right: 30px;
+  font: 700 2.5rem / 1.08 var(--display);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+/* The same headline on the Assamese pages, where headings otherwise switch to the Assamese font. */
+html[lang='as'] .ms .ms-title {
+  font-family: var(--display);
+  letter-spacing: -0.035em;
+}
+
+.ms-title em {
+  color: #b7791f;
+  font-style: italic;
+  font-weight: 700;
+}
+
+:root[data-theme='dark'] .ms-title em {
+  color: #f2c14e;
+}
+
+.ms-text {
+  margin: 16px 0 0;
+  color: #57534e;
+  font-size: 1rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+:root[data-theme='dark'] .ms-text {
+  color: #d6d3d1;
+}
+
+.ms-rows {
+  display: grid;
+  gap: 10px;
+  margin: 22px 0 0;
+}
+
+.ms-row {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 14px;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.ms-row dt {
+  font-weight: 700;
+}
+
+.ms-row dd {
+  margin: 0;
+  color: #44403c;
+}
+
+:root[data-theme='dark'] .ms-row dd {
+  color: #d6d3d1;
+}
+
+.ms-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+  margin-top: 30px;
+}
+
+.ms-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 24px;
+  border-radius: 999px;
+  background: #0f172a;
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 10px 24px -10px rgb(15 23 42 / 0.6);
+  transition:
+    transform 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.ms-cta:hover {
+  background: #1e293b;
+  color: #fff;
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+:root[data-theme='dark'] .ms-cta {
+  background: #f2c14e;
+  color: #1c1917;
+}
+
+.ms-link {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+.ms-source {
+  margin: 26px 0 0;
+  color: #a8a29e;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.ms-close:focus-visible,
+.ms-cta:focus-visible,
+.ms-link:focus-visible {
+  outline: 2px solid #3f40fa;
+  outline-offset: 3px;
+}
+
+@media (max-width: 820px) {
+  .ms {
+    overflow-y: auto;
+  }
+
+  .ms-card {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .ms-side {
+    order: 2;
+    padding: 22px;
+    gap: 12px;
+  }
+
+  .ms-key {
+    display: none;
+  }
+
+  .ms-stats {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .ms-stat {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 12px;
+  }
+
+  .ms-stat strong,
+  .ms-stat-main strong {
+    font-size: 1.35rem;
+  }
+
+  .ms-stat span {
+    font-size: 0.6rem;
+    text-align: left;
+  }
+
+  .ms-main {
+    padding: 34px 24px 22px;
+  }
+
+  .ms-title {
+    font-size: 1.75rem;
+  }
+
+  .ms-row {
+    grid-template-columns: 80px 1fr;
+    font-size: 0.9rem;
+  }
+
+  .ms-actions {
+    margin-top: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ms[open],
+  .ms.is-closing,
+  .ms::backdrop {
+    animation-duration: 0.01s;
+  }
+
+  .announce {
+    transition: none;
+  }
+}
+
+@media print {
+  .announce,
+  .ms {
+    display: none;
+  }
+}

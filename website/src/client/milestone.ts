@@ -93,6 +93,8 @@ function setupPopup(): void {
   setTimeout(() => {
     document.body.append(dialog);
     dialog.showModal();
+    // Focus the card, not the × button, so it opens without a focus ring; Tab still reaches ×.
+    dialog.focus();
     remember();
   }, DELAY_MS);
 }

@@ -99,7 +99,13 @@ export const EXTENSION = {
 export const MILESTONE = {
   id: 'downloads-4900',
   countedOn: '6 Dec 2026',
+  /** First npm release (16 Nov 2026), shown as "since launch on …". */
+  launched: '16 Nov',
   total: '4,900+',
-  npm: '3,900+',
-  extension: '900+',
+  /** Exact counts on `countedOn`, for the breakdown bar. */
+  parts: [
+    { name: 'npm', note: 'asomiya + asomiya-mcp', count: 3936 },
+    { name: 'VS Code', note: 'Marketplace + Open VSX', count: 937 },
+    { name: 'GitHub', note: 'release files', count: 28 },
+  ],
 };

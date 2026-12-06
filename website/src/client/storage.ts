@@ -19,3 +19,6 @@ export function save(key: string, value: string): void {
 export const THEME_KEY = 'asomiya-theme-v2';
 /** Preferred script for code samples: 'as' (Assamese) or 'roman' (English letters). */
 export const SCRIPT_KEY = 'asomiya-script';
+
+/** The milestone id whose announcement bar was closed (milestone.ts, read early by theme.ts). */
+export const MILESTONE_BAR_KEY = 'asomiya-announce-closed';

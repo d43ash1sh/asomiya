@@ -1,7 +1,7 @@
 // Page shell: <head>, top navigation, sidebar, table of contents and footer.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
-import { ANALYTICS, SITE, SOCIAL, SUPPORT } from '../site.config.mjs';
+import { ANALYTICS, MILESTONE, SITE, SOCIAL, SUPPORT } from '../site.config.mjs';
 import { UI } from '../content/ui.mjs';
 import { esc, rel } from './html.mjs';
 import { icon, logo } from './icons.mjs';
@@ -60,6 +60,63 @@ function asset(page, path) {
 /** Path of a page in the other language. */
 export function otherLangPath(path, lang) {
   return lang === 'en' ? `as/${path}` : path.replace(/^as\//, '');
+}
+
+/**
+ * The downloads milestone (MILESTONE in site.config.mjs): a thin bar above the top menu, and a
+ * popup kept in a <template> that site.js opens once (src/client/milestone.ts), in English on every page. Closing the bar
+ * is remembered; theme.js hides it before the page paints, so it doesn't flash.
+ */
+function announceBar(page, lang) {
+  if (MILESTONE.id === '') return '';
+  const t = UI.en.milestone;
+  const install = rel(page.url, lang === 'as' ? 'as/learn/installation/' : 'learn/installation/');
+  return `<div class="announce" data-announce lang="en">
+  <div class="announce-inner">
+    <span class="announce-chip">${esc(t.chip)}</span>
+    <p class="announce-text">${t.bar(esc(MILESTONE.total))}</p>
+    <a class="announce-cta" href="${install}">${esc(t.barCta)} <span aria-hidden="true">→</span></a>
+  </div>
+  <button class="announce-close" type="button" data-announce-close aria-label="${esc(t.close)}">${icon('close')}</button>
+</div>`;
+}
+
+function milestoneDialog(page, lang) {
+  if (MILESTONE.id === '') return '';
+  const t = UI.en.milestone;
+  const prefix = lang === 'as' ? 'as/' : '';
+  const nums = [MILESTONE.total, MILESTONE.npm, MILESTONE.extension];
+  const stats = nums
+    .map(
+      (n, i) =>
+        `<div class="ms-stat${i === 0 ? ' ms-stat-main' : ''}"><strong>${esc(n)}</strong><span>${esc(t.stats[i])}</span></div>`,
+    )
+    .join('');
+  const rows = t.rows
+    .map(([k, v]) => `<div class="ms-row"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`)
+    .join('');
+  return `<template id="milestone-template">
+<dialog class="ms" aria-labelledby="ms-title" lang="en">
+  <div class="ms-card">
+    <div class="ms-side">
+      <div class="ms-key" aria-hidden="true">অ</div>
+      <div class="ms-stats">${stats}</div>
+    </div>
+    <div class="ms-main">
+      <button class="ms-close" type="button" data-ms-close aria-label="${esc(t.close)}">${icon('close')}</button>
+      <p class="ms-eyebrow">${esc(t.eyebrow)}</p>
+      <h2 class="ms-title" id="ms-title">${t.title(esc(MILESTONE.total))}</h2>
+      <p class="ms-text">${esc(t.text)}</p>
+      <dl class="ms-rows">${rows}</dl>
+      <div class="ms-actions">
+        <a class="ms-cta" href="${rel(page.url, `${prefix}learn/installation/`)}" data-ms-go>${esc(t.cta)} <span aria-hidden="true">→</span></a>
+        <a class="ms-link" href="${rel(page.url, `${prefix}lessons/`)}" data-ms-go>${esc(t.secondary)}</a>
+      </div>
+      <p class="ms-source">${esc(t.source(MILESTONE.countedOn))}</p>
+    </div>
+  </div>
+</dialog>
+</template>`;
 }
 
 function navLinks(page, lang) {
@@ -258,7 +315,7 @@ export function renderPage({
     scripts.push(`<script src="${asset(page, `assets/${name}.js`)}" defer></script>`);
   }
   return `<!doctype html>
-<html lang="${lang}" data-script="${scriptDefault}">
+<html lang="${lang}" data-script="${scriptDefault}"${MILESTONE.id === '' ? '' : ` data-milestone="${esc(MILESTONE.id)}"`}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -301,10 +358,12 @@ export function renderPage({
   </head>
   <body class="layout-${layout}">
     <a class="skip" href="#main">${esc(t.skip)}</a>
+    ${layout === 'playground' ? '' : announceBar(page, lang)}
     ${header(page, lang)}
     ${drawer(page, lang, layout === 'docs' ? groups : [])}
     <main id="main">${main}</main>
     ${layout === 'playground' ? '' : footer(page, lang, sections)}
+    ${layout === 'playground' ? '' : milestoneDialog(page, lang)}
   </body>
 </html>
 `;
